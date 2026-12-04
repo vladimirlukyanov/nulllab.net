@@ -36,3 +36,7 @@ yarn-debug.log*
 
 # IDE
 /.idea
+
+# Terraform backups and saved plans
+cloud/*.tfstate.*.backup
+cloud/*.tfplan
