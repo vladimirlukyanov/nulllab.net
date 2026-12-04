@@ -45,6 +45,7 @@ const posts_column_3 = posts.filter(
                                                             formats={['webp']}
                                                             src={post.data.image.url}
                                                             alt={post.data.image.alt}
+                                                            fetchpriority={'high'}
                                                             loading={'lazy'}
                                                     />
                                                 </span>
@@ -73,6 +74,8 @@ const posts_column_3 = posts.filter(
                                                             formats={['webp']}
                                                             src={post.data.image.url}
                                                             alt={post.data.image.alt}
+                                                            fetchpriority={'high'}
+                                                            loading={'lazy'}
                                                     />
                                                 </span>
                                   </a>

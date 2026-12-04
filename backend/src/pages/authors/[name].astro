@@ -28,7 +28,6 @@ const author_posts = posts.filter((post) => {
 ).slice(0, 6)
 
 const {Content} = await render(author);
-console.log(author.data);
 ---
 
 <AuthorsLayout title={author.data.title} description={author.data.description}>
