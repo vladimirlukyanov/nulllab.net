@@ -30,14 +30,18 @@ const canonical_url = canonical === false ? null : build_canonical(canonical ?? 
 
 <slot/>
 
-<link rel="icon" href="/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+{/* Opaque icons first (white mark on a black square): legible anywhere, and the
+    fallback for crawlers such as Google, which ignore `media`. */}
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
 
-<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+{/* Browsers: transparent SVG that follows the color scheme */}
+<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
+<link rel="icon" href="/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
 
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-<link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials" />
+<link rel="manifest" href="/site.webmanifest" />
 
 <meta name="generator" content={Astro.generator}/>
 <meta name="apple-mobile-web-app-title" content="NullLab" />
