@@ -62,7 +62,7 @@ const {posts} = Astro?.props
                 display: block,
                 margin: 0 0 10px 0,
                 border-radius: 0.5rem,
-                box-shadow: string.unquote('rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px'),
+                box-shadow: string.unquote('oklch(0 0 0 / 0) 0px 0px 0px 0px, oklch(0 0 0 / 0) 0px 0px 0px 0px, oklch(0 0 0 / 0) 0px 0px 0px 0px, oklch(0 0 0 / 0) 0px 0px 0px 0px, oklch(0 0 0 / 0.1) 0px 4px 6px -1px, oklch(0 0 0 / 0.1) 0px 2px 4px -2px'),
               ),
               '.title' : (
                 display: block,
@@ -76,7 +76,7 @@ const {posts} = Astro?.props
               '.date' : (
                 display: block,
                 font-size: 0.825rem,
-                color: #959595,
+                color: oklch(0.6698 0 0),
               )
             )
           )

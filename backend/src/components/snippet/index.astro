@@ -120,8 +120,8 @@ const {frame_url, preview} = Astro.props;
                               subclasses: (
                                   ".link": (
                                       text-decoration: none,
-                                      color: rgb(125, 211, 252),
-                                      background: #0d1117,
+                                      color: oklch(0.8276 0.1013 230.32),
+                                      background: oklch(0.1763 0.014 258.36),
                                   ),
                                   "&:hover": (),
                               ),
@@ -131,7 +131,7 @@ const {frame_url, preview} = Astro.props;
                               padding: 8px,
                               subclasses: (
                                   "&:hover": (
-                                      background: #0d1117,
+                                      background: oklch(0.1763 0.014 258.36),
                                   ),
                               ),
                           ),
@@ -210,9 +210,9 @@ const {frame_url, preview} = Astro.props;
       subclasses: (
           ".navtabs": (
               padding: 0 0 0 8px,
-              background: rgb(23, 24, 28),
-              border-top: 1px solid rgba(48, 54, 61, 0.75),
-              border-bottom: 1px solid rgba(48, 54, 61, 0.75),
+              background: oklch(0.2097 0.008 274.53),
+              border-top: 1px solid oklch(0.33 0.0149 252.31 / 0.75),
+              border-bottom: 1px solid oklch(0.33 0.0149 252.31 / 0.75),
               subclasses: (
                   ".nav": $nav,
               ),
@@ -247,7 +247,7 @@ const {frame_url, preview} = Astro.props;
     .snippet {
       .preview {
         &::after {
-          background: rgba(58, 69, 82, 1);
+          background: oklch(0.3858 0.0265 252.77);
         }
       }
     }
@@ -270,7 +270,7 @@ const {frame_url, preview} = Astro.props;
     margin-bottom: 2rem;
 
     border-radius: 5px;
-    border: 1px solid rgb(58, 69, 82);
+    border: 1px solid oklch(0.3858 0.0265 252.77);
 
     .preview {
       position: relative;
@@ -284,7 +284,7 @@ const {frame_url, preview} = Astro.props;
       }
 
       .background {
-        stroke: rgba(40, 51, 56, 0.63);
+        stroke: oklch(0.313 0.0174 227.22 / 0.63);
         position: absolute;
         width: 100%;
         height: 100%;
@@ -344,7 +344,7 @@ const {frame_url, preview} = Astro.props;
           user-select: none;
 
           .el {
-            background: rgba(100, 116, 139, 0.6);
+            background: oklch(0.5544 0.0407 257.42 / 0.6);
             border-radius: 10px;
             width: 0.375rem;
             height: 2rem;

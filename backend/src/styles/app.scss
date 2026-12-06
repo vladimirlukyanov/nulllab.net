@@ -36,12 +36,12 @@
       body : (
         _colors: (
           light : (
-            background : rgb(244, 244, 244),
-            color: rgb(28, 29, 31),
+            background : oklch(0.9672 0 0),
+            color: oklch(0.2305 0.0041 264.49),
           ),
           dark : (
-            background : rgb(5, 17, 4),
-            color: '#ccc'
+            background : oklch(0.1607 0.0347 141.59),
+            color: 'oklch(0.8452 0 0)'
           )
         )
       )

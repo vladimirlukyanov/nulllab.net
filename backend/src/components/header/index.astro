@@ -169,7 +169,7 @@ const categories = (await getCollection('categories')).sort((a, b) => {
     z-index : app.get-config(app.$config, 'z-index.header'),
     _colors : (
       dark : (
-        background: linear-gradient(rgba(0, 0, 0, 0) 0px, oklch(0.52 0.08 187.39 / 0.2) 125%),
+        background: linear-gradient(oklch(0 0 0 / 0) 0px, oklch(0.52 0.08 187.39 / 0.2) 125%),
       )
     ),
     _subclasses: (
@@ -334,7 +334,7 @@ const categories = (await getCollection('categories')).sort((a, b) => {
     position: sticky,
     -webkit-backdrop-filter: blur(10px),
     backdrop-filter: blur(15px) saturate(3),
-    box-shadow: string.unquote("rgba(13, 13, 17, 0.4) 0px 5px 25px"),
+    box-shadow: string.unquote("oklch(0.161 0.0084 285.42 / 0.4) 0px 5px 25px"),
     background: var(--sticky-background),
     _subclasses : (
       '.navbar' : (
