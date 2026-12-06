@@ -16,6 +16,14 @@ const blog = defineCollection({
 
         type: z.string().optional(),
 
+        // Post page layout (`layout` itself is reserved by Astro for MDX layout components):
+        // - default: article + right column (holds the TOC when `toc: true`)
+        // - wide: article only, full container width (TOC at the screen edge)
+        page_layout: z.enum(['default', 'wide']).default('default'),
+
+        // Table of contents from the h2/h3 headings, with reading progress
+        toc: z.boolean().default(false),
+
         featured: z.boolean().optional(),
         image: z
             .object({

@@ -7,6 +7,7 @@ import AuthorProfile from '~/components/author/profile/index.astro'
 import RelatedPosts from '~/components/related/index.astro'
 import Breadcrumbs from '~/components/breadcrumbs/index.astro'
 import Link from '~/components/link.astro'
+import Toc from '~/components/toc/index.astro'
 
 import {getEntries, getCollection} from 'astro:content'
 import {render} from 'astro:content'
@@ -29,7 +30,11 @@ export async function getStaticPaths() {
 }
 
 const post = Astro.props
-const {Content} = await render(post)
+const {Content, headings} = await render(post)
+
+// Frontmatter: `page_layout: default | wide`, `toc: true`
+const layout = post.data.page_layout
+const reading_minutes = Math.max(1, Math.round((post.body ?? '').trim().split(/\s+/).length / 200))
 
 const posts = await getCollection('blog');
 const authors = post.data.authors ? await getEntries(post.data.authors) : null
@@ -56,7 +61,7 @@ const sidebar_posts = posts.filter((_post) => {
             featured_image={post.data?.image?.url}>
     <div class="single_post">
         <div class="container xxl">
-            <div class="grid">
+            <div class:list={['grid', `layout_${layout}`]}>
                 <div class="post">
                     <article class="content" itemscope
                              itemtype="https://schema.org/Article">
@@ -130,6 +135,14 @@ const sidebar_posts = posts.filter((_post) => {
                   }
                 </div>
 
+              {layout === 'default' && (
+                      <aside class="aside">
+                        {post.data.toc && <Toc headings={headings} minutes={reading_minutes} mode="sidebar"/>}
+                      </aside>
+              )}
+              {layout === 'wide' && post.data.toc && (
+                      <Toc headings={headings} minutes={reading_minutes} mode="edge"/>
+              )}
             </div>
         </div>
     </div>
@@ -163,8 +176,17 @@ const sidebar_posts = posts.filter((_post) => {
             grid-gap: 2rem,
           ),
         ),
+
         /***/
         _subclasses: (
+          // layout: wide → article only, full container width
+          '&.layout_wide' : (
+            _responsive: (
+              md: (
+                grid-template-columns: 1fr,
+              ),
+            ),
+          ),
           '.post' : (
             /***/
             _subclasses: (

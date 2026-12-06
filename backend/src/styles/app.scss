@@ -21,8 +21,10 @@
   $theme: (
     root : (
       scroll-timeline: --page-scroll y,
+      // Anchor jumps (#heading, TOC) stop below the sticky navbar
+      scroll-padding-top: 4.5rem,
       // :root is the <html> element: page scrollbar colors (thumb, track)
-      scrollbar-color: oklch(52% 0.14 157deg) oklch(0.21 0.04 155.31),
+      scrollbar-color: oklch(0.36 0.09 143.11) oklch(0.21 0.04 155.31),
       --padding-inline: 1rem 1rem,
       _responsive : (
         xxl: (

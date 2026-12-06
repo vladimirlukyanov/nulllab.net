@@ -1,0 +1,343 @@
+---
+/**
+ * Table of contents with reading progress.
+ *
+ * Collapsed: one bar per h2/h3 (h3 shorter); bars fill up as their section is read,
+ * so the column shows how much is left. Hover (or tap on touch screens, or keyboard
+ * focus) opens the list of headings with the minutes left.
+ *
+ * mode:
+ * - sidebar: sticky at the top of the post's right column (from `md` up)
+ * - edge:    fixed at the right edge of the screen
+ * Below `md` both use the screen edge.
+ */
+import type {MarkdownHeading} from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  minutes: number;
+  mode?: 'sidebar' | 'edge';
+}
+
+const {headings, minutes, mode = 'sidebar'} = Astro.props;
+const items = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+{items.length > 1 && (
+  <nav class:list={['toc', `toc_${mode}`]} aria-label="Table of contents" data-toc data-minutes={minutes}>
+    <button type="button" class="toggle" aria-expanded="false" aria-controls="toc-panel"
+            aria-label="Table of contents">
+      {items.map((heading) => (
+        <span class:list={['bar', `depth_${heading.depth}`]} aria-hidden="true">
+          <span class="fill"></span>
+        </span>
+      ))}
+    </button>
+
+    <div class="panel" id="toc-panel">
+      <div class="header">
+        <span class="label">Contents</span>
+        <span class="left" data-toc-left>{minutes} min read</span>
+      </div>
+      <ol class="list">
+        {items.map((heading) => (
+          <li class:list={['item', `depth_${heading.depth}`]}>
+            <a href={`#${heading.slug}`} class="link" data-toc-link={heading.slug}>{heading.text}</a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </nav>
+)}
+
+<script>
+  const clamp = (value: number) => Math.min(1, Math.max(0, value));
+
+  function init(nav: HTMLElement) {
+    const toggle = nav.querySelector<HTMLButtonElement>('.toggle')!;
+    const bars = [...nav.querySelectorAll<HTMLElement>('.bar')];
+    const fills = bars.map((bar) => bar.querySelector<HTMLElement>('.fill')!);
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+    const headings = links.map((link) => document.getElementById(link.dataset.tocLink ?? ''));
+    const left = nav.querySelector<HTMLElement>('[data-toc-left]');
+    const minutes = Number(nav.dataset.minutes) || 0;
+
+    const first = headings.find(Boolean);
+    if (!first) return;
+    const article = first.closest('article') ?? document.body;
+
+    // Progress is measured at 30% of the viewport height: what's above it counts as read
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const readLine = window.innerHeight * 0.3;
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const articleBox = article.getBoundingClientRect();
+      const tops = headings.map((heading) => heading?.getBoundingClientRect().top ?? Infinity);
+
+      let active = -1;
+      tops.forEach((top, index) => {
+        // A section ends where the next heading starts, the last one with the article
+        const end = tops.slice(index + 1).find(Number.isFinite) ?? articleBox.bottom;
+        const progress = atEnd ? 1 : clamp((readLine - top) / Math.max(1, end - top));
+        fills[index].style.transform = `scaleX(${progress})`;
+        bars[index].classList.toggle('is_read', progress >= 1);
+        if (top <= readLine) active = index;
+      });
+
+      bars.forEach((bar, index) => bar.classList.toggle('is_active', index === active));
+      links.forEach((link, index) => {
+        if (index === active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+
+      if (left) {
+        const read = atEnd ? 1 : clamp((readLine - articleBox.top) / Math.max(1, articleBox.height));
+        left.textContent = read >= 1 ? 'Finished' : `${Math.max(1, Math.ceil(minutes * (1 - read)))} min left`;
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', schedule, {passive: true});
+    window.addEventListener('resize', schedule);
+    // Images loading above a heading move it: recalculate
+    new ResizeObserver(schedule).observe(article);
+    update();
+
+    // Tap to open on touch screens (hover and keyboard focus are handled in CSS)
+    const setOpen = (open: boolean) => {
+      nav.toggleAttribute('data-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(!nav.hasAttribute('data-open')));
+    document.addEventListener('click', (event) => {
+      if (!nav.contains(event.target as Node)) setOpen(false);
+    });
+    nav.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.hasAttribute('data-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // After a jump, move focus to the heading: the panel closes and keyboard users
+    // continue reading from that section
+    links.forEach((link, index) => link.addEventListener('click', () => {
+      setOpen(false);
+      const heading = headings[index];
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({preventScroll: true});
+      }
+    }));
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-toc]').forEach(init);
+</script>
+
+<style lang="scss">
+  @use "~/styles/app.scss" as app;
+  @use "~/styles/scss/mixins.scss" as mixins;
+
+  $panel-open: (
+    opacity: 1,
+    visibility: visible,
+    pointer-events: auto,
+  );
+
+  $toc: (
+    // Below `md`: fixed at the right edge of the screen
+    position: fixed,
+    z-index: 50,
+    top: 50%,
+    right: .5rem,
+    transform: translateY(-50%),
+
+    _colors: (
+      light: (
+        toc-track: oklch(0.87 0.01 155),
+        toc-fill: oklch(0.45 0.1 150),
+        toc-panel: oklch(1 0 0),
+        toc-text: oklch(0.35 0.01 155),
+        toc-muted: oklch(0.6 0.01 155),
+        toc-border: oklch(0.9 0.01 155),
+        toc-hover: oklch(0.95 0.015 150),
+        toc-toggle: oklch(1 0 0 / 0.8),
+      ),
+      dark: (
+        toc-track: oklch(0.32 0.02 155),
+        toc-fill: oklch(0.72 0.12 150),
+        toc-panel: oklch(0.2 0.025 155),
+        toc-text: oklch(0.85 0.01 155),
+        toc-muted: oklch(0.6 0.01 155),
+        toc-border: oklch(0.3 0.02 155),
+        toc-hover: oklch(0.26 0.03 155),
+        toc-toggle: oklch(0.2 0.025 155 / 0.8),
+      ),
+    ),
+
+    _subclasses: (
+      '.toggle': (
+        display: flex,
+        flex-direction: column,
+        align-items: flex-end,
+        gap: .5rem,
+        padding: .75rem .625rem,
+        border: 0,
+        border-radius: .75rem,
+        background: var(--toc-toggle),
+        backdrop-filter: blur(6px),
+        cursor: pointer,
+      ),
+
+      '.bar': (
+        position: relative,
+        display: block,
+        width: 1.25rem,
+        height: 2px,
+        border-radius: 1px,
+        overflow: hidden,
+        background: var(--toc-track),
+        _subclasses: (
+          '&.depth_3': (
+            width: .75rem,
+          ),
+          '&.is_active': (
+            height: 3px,
+          ),
+        ),
+      ),
+
+      '.fill': (
+        position: absolute,
+        inset: 0,
+        background: var(--toc-fill),
+        transform: scaleX(0),
+        transform-origin: left center,
+      ),
+
+      '.panel': (
+        position: absolute,
+        z-index: 1,
+        top: 50%,
+        right: 0,
+        width: min(20rem, calc(100vw - 2rem)),
+        max-height: min(70vh, 32rem),
+        overflow-y: auto,
+        overscroll-behavior: contain,
+        padding: 1rem .5rem .75rem,
+        border: 1px solid,
+        border-color: var(--toc-border),
+        border-radius: .75rem,
+        background: var(--toc-panel),
+        box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.35),
+        color: var(--toc-text),
+        font-size: .875rem,
+        line-height: 1.35,
+        opacity: 0,
+        visibility: hidden,
+        pointer-events: none,
+        transform: translateY(-50%),
+        transition: (opacity .15s ease, visibility .15s),
+      ),
+
+      '.header': (
+        display: flex,
+        justify-content: space-between,
+        align-items: baseline,
+        gap: 1rem,
+        padding: 0 .5rem .625rem,
+        _subclasses: (
+          '.label': (
+            font-weight: 600,
+          ),
+          '.left': (
+            color: var(--toc-muted),
+            font-size: .8125rem,
+            font-variant-numeric: tabular-nums,
+          ),
+        ),
+      ),
+
+      '.list': (
+        margin: 0,
+        padding: 0,
+        list-style: none,
+      ),
+
+      '.item.depth_3 .link': (
+        padding-left: 1.25rem,
+        font-size: .8125rem,
+      ),
+
+      '.link': (
+        display: block,
+        padding: .375rem .5rem,
+        border-radius: .375rem,
+        color: inherit,
+        text-decoration: none,
+        _subclasses: (
+          '&:hover, &:focus-visible': (
+            background: var(--toc-hover),
+          ),
+          '&[aria-current]': (
+            color: var(--toc-fill),
+            font-weight: 600,
+          ),
+        ),
+      ),
+
+      // Open: tapped (touch), keyboard focus inside, or hover (mouse, below)
+      '&[data-open] .panel, &:has(:focus-visible) .panel': $panel-open,
+    ),
+
+    _atrule: (
+      '@media (hover: hover) and (pointer: fine)': (
+        _subclasses: (
+          '&:hover .panel': $panel-open,
+        ),
+      ),
+      '@media (prefers-reduced-motion: reduce)': (
+        _subclasses: (
+          '.panel': (
+            transition: none,
+          ),
+        ),
+      ),
+    ),
+
+    _responsive: (
+      md: (
+        _subclasses: (
+          // Sticky at the top of the right column
+          '&.toc_sidebar': (
+            position: sticky,
+            // below the sticky navbar
+            top: 4.5rem,
+            right: auto,
+            width: fit-content,
+            transform: none,
+            _subclasses: (
+              '.toggle': (
+                align-items: flex-start,
+                padding-left: 0,
+                background: transparent,
+                backdrop-filter: none,
+              ),
+              '.panel': (
+                top: -1rem,
+                right: auto,
+                left: -.5rem,
+                transform: none,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  @include mixins.generate-component($toc, '.toc', app.$config, app.$theme);
+</style>
