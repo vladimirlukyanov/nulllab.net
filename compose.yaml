@@ -1,0 +1,59 @@
+# NullLab: Astro + imgproxy
+#
+#   make watch   → docker compose up             (dev server on http://localhost:4321)
+#   make html    → docker compose run astro build (site → frontend/, images → cdn/)
+#
+# imgproxy reads the original images from backend/src and backend/public.
+# In dev the browser loads them from http://localhost:8080; in build Astro saves
+# every variant to cdn/, which `make sync` uploads to cdn.nulllab.net.
+name: nulllab
+
+services:
+  astro:
+    build:
+      context: .
+      dockerfile: .config/docker/watch.Dockerfile
+    image: nulllab
+    command: sh -c "npm i -f && npm run dev"
+    depends_on:
+      imgproxy:
+        condition: service_healthy
+    environment:
+      ASTRO_TELEMETRY_DISABLED: 1
+      INDEXNOW_KEY: ${INDEXNOW_KEY:-}
+      IMGPROXY_URL: http://imgproxy:8080
+      IMGPROXY_PUBLIC_URL: http://localhost:${IMGPROXY_PORT:-8080}
+      CDN_URL: ${CDN_URL:-https://cdn.nulllab.net}
+      CDN_OUT_DIR: /cdn
+    volumes:
+      - ./backend:/app
+      - ./frontend:/app/dist
+      - ./cdn:/cdn
+      - ${SCSSLEON_DIR:-../scssleon}/scss:/app/src/styles/scss
+    ports:
+      - 127.0.0.1:4321:4321
+
+  imgproxy:
+    image: ghcr.io/imgproxy/imgproxy:v4
+    environment:
+      # Only local files; URLs are unsigned, so the port is bound to localhost only
+      IMGPROXY_LOCAL_FILESYSTEM_ROOT: /images
+      IMGPROXY_ALLOWED_SOURCES: local://
+      # Animated GIFs: keep every frame (resolution counts all frames)
+      IMGPROXY_MAX_ANIMATION_FRAMES: 1000
+      IMGPROXY_MAX_SRC_RESOLUTION: 500
+      IMGPROXY_TIMEOUT: 60
+      IMGPROXY_QUALITY: 80
+      IMGPROXY_STRIP_METADATA: true
+      # Dev only: let the browser cache resized images
+      IMGPROXY_TTL: 31536000
+    volumes:
+      - ./backend/src:/images/src:ro
+      - ./backend/public:/images/public:ro
+    ports:
+      - 127.0.0.1:${IMGPROXY_PORT:-8080}:8080
+    healthcheck:
+      test: ["CMD", "imgproxy", "health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

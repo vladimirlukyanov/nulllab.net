@@ -5,10 +5,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 import {defineConfig} from 'astro/config';
-import {imageService} from '@unpic/astro/service';
 
 import add_csh_nonce from './src/lib/utils/add_csh_nonce.ts'
-import {indexNow} from './src/lib/integration';
+import {indexNow, pruneImages} from './src/lib/integration';
 
 import {unified, rehypeHeadingIds} from '@astrojs/markdown-remark';
 
@@ -37,16 +36,24 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/iframe/') && !/\/category\/[^/]+\/1\/?$/.test(page),
     }),
+    // Originals in _astro/ that only fed imgproxy (resized copies are on the CDN)
+    pruneImages(),
     indexNow({
       key: process.env.INDEXNOW_KEY,
-      location: 'indexnow'
+      location: 'indexnow',
+      // `make html` passes "--blank--": build locally without pinging IndexNow
+      enabled: process.env.INDEXNOW_KEY !== '--blank--',
     }),
     // (await import("astro-compress")).default({
     //   Image: false,
     // }),
   ],
   image: {
-    service: imageService(),
+    // imgproxy: live resizing in dev, pre-rendered files on cdn.nulllab.net in build
+    // (see src/lib/image/imgproxy.ts)
+    service: {
+      entrypoint: './src/lib/image/imgproxy.ts',
+    },
   },
   security: {
     checkOrigin: true,
