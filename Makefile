@@ -3,7 +3,7 @@
 CURRENT_DIR := $(PWD)
 SCSSLEON_DIR := ~/Developer/my/scssleon
 CLOUDFRONT_ID := $(shell docker container run -it --rm -v ~/.aws:/root/.aws -v ${CURRENT_DIR}/cloud:/tf --workdir /tf hashicorp/terraform:latest output -raw cloudfront_id)
-CACHE_CONTROL := 31536000# 1 year
+CACHE_CONTROL := 31536000 # 1 year
 
 include .env
 
@@ -21,19 +21,31 @@ build:
 	docker build -t nulllab . -f ${CURRENT_DIR}/.config/docker/watch.Dockerfile
 
 watch:
-	@echo "✨👉 \033[0;32mRunning\033[0m Docker 🐳 NullLab (Astro + imgproxy)"
-	docker compose up --remove-orphans
+	@echo "✨👉 \033[0;32mRunning\033[0m Docker 🐳 NullLab"
+	docker run --rm -it -v ${CURRENT_DIR}/backend:/app nulllab npm i -f
+	docker run --rm -it \
+			-e ASTRO_TELEMETRY_DISABLED=1 \
+			-e INDEXNOW_KEY=$(INDEXNOW_KEY) \
+    		-v ${CURRENT_DIR}/backend:/app \
+    		-v ${SCSSLEON_DIR}/scss:/app/src/styles/scss \
+    		-p 4321:4321 nulllab npm run dev
 
 html :
-	docker compose run --rm -e INDEXNOW_KEY="--blank--" astro npm run build
+	docker run --rm -it \
+			-e INDEXNOW_KEY="--blank--" \
+    		-v ${CURRENT_DIR}/backend:/app \
+    		-v ${CURRENT_DIR}/frontend:/app/dist \
+    		-v ${SCSSLEON_DIR}/scss:/app/src/styles/scss \
+    		nulllab npm run build
 
 sync :
-	docker compose run --rm astro npm run build
-	@echo "[Uploading images to cdn.nulllab.net]"
-	docker run --rm -it -v ~/.aws:/root/.aws -v ${CURRENT_DIR}/cdn:/cdn public.ecr.aws/aws-cli/aws-cli:latest \
-			s3 sync /cdn s3://cdn.nulllab.net --exclude "*.tmp" --exclude ".DS_Store" \
-			--cache-control "public, max-age=${CACHE_CONTROL}, immutable"
-	@echo "[Uploading website to nulllab.net]"
+	docker run --rm -it \
+			-e ASTRO_TELEMETRY_DISABLED=1 \
+			-e INDEXNOW_KEY=$(INDEXNOW_KEY) \
+    		-v ${CURRENT_DIR}/backend:/app \
+    		-v ${CURRENT_DIR}/frontend:/app/dist \
+    		-v ${SCSSLEON_DIR}/scss:/app/src/styles/scss \
+    		nulllab npm run build
 	docker run --rm -it -v ~/.aws:/root/.aws public.ecr.aws/aws-cli/aws-cli:latest s3 rm s3://nulllab.net --recursive
 	docker run --rm -it -v ~/.aws:/root/.aws -v ${CURRENT_DIR}/frontend:/dist public.ecr.aws/aws-cli/aws-cli:latest \
 			s3 cp /dist s3://nulllab.net --recursive --exclude "_astro/*"
