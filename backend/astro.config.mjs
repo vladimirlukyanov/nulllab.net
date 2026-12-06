@@ -5,7 +5,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 import {defineConfig} from 'astro/config';
-import {imageService} from '@unpic/astro/service';
+import kompressor from '@nulllogic/astro-kompressor';
 
 import add_csh_nonce from './src/lib/utils/add_csh_nonce.ts'
 import {indexNow} from './src/lib/integration';
@@ -37,16 +37,34 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/iframe/') && !/\/category\/[^/]+\/1\/?$/.test(page),
     }),
+    // Images: imgproxy (live in dev; in build, files in cdn/ for cdn.nulllab.net)
+    // SVG: SVGO on the SVG files of the build
+    kompressor({
+      images: {
+        imgproxy: {
+          url: process.env.IMGPROXY_URL ?? 'http://imgproxy:8080',
+          publicUrl: process.env.IMGPROXY_PUBLIC_URL ?? 'http://localhost:8080',
+        },
+        cdn: {
+          url: process.env.CDN_URL ?? 'https://cdn.nulllab.net',
+          outDir: process.env.CDN_OUT_DIR ?? './cdn',
+        },
+      },
+      svg: true,
+    }),
     indexNow({
       key: process.env.INDEXNOW_KEY,
-      location: 'indexnow'
+      location: 'indexnow',
+      // `make html` passes "--blank--": build locally without pinging IndexNow
+      enabled: process.env.INDEXNOW_KEY !== '--blank--',
     }),
     // (await import("astro-compress")).default({
     //   Image: false,
     // }),
   ],
   image: {
-    service: imageService(),
+    // CSS for layout="constrained" / "full-width" images (scale down with the container)
+    responsiveStyles: true,
   },
   security: {
     checkOrigin: true,

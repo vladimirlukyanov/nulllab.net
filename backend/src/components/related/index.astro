@@ -19,7 +19,8 @@ const {posts, title, columns} = Astro?.props;
                                       class="image"
                                       width={330}
                                       formats={['webp']}
-                                      breakpoints={[370]}
+                                      layout="constrained"
+                                      widths={[370]}
                                       src={post.data.image.url}
                                       alt={post.data.image.alt}
                               />

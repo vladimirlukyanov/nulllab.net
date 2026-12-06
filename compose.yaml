@@ -2,6 +2,7 @@
 #
 #   make watch   → docker compose up             (dev server on http://localhost:4321)
 #   make html    → docker compose run astro build (site → frontend/, images → cdn/)
+#   make sync    → build, upload cdn/ to cdn.nulllab.net, then the site to nulllab.net
 #
 # imgproxy reads the original images from backend/src and backend/public.
 # In dev the browser loads them from http://localhost:8080; in build Astro saves
@@ -14,7 +15,9 @@ services:
       context: .
       dockerfile: .config/docker/watch.Dockerfile
     image: nulllab
-    command: sh -c "npm i -f && npm run dev"
+    # The local astro-kompressor is copied into node_modules (backend/.npmrc), and npm
+    # keeps an old copy while the version is unchanged: drop it so `npm i` takes the latest build
+    command: sh -c "rm -rf node_modules/@nulllogic/astro-kompressor && npm i -f && npm run dev"
     depends_on:
       imgproxy:
         condition: service_healthy
@@ -30,6 +33,8 @@ services:
       - ./frontend:/app/dist
       - ./cdn:/cdn
       - ${SCSSLEON_DIR:-../scssleon}/scss:/app/src/styles/scss
+      # astro-kompressor, installed from file:../../astro-kompressor (= /astro-kompressor here)
+      - ${KOMPRESSOR_DIR:-../astro-kompressor}:/astro-kompressor:ro
     ports:
       - 127.0.0.1:4321:4321
 

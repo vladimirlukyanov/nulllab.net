@@ -40,3 +40,6 @@ yarn-debug.log*
 # Terraform backups and saved plans
 cloud/*.tfstate.*.backup
 cloud/*.tfplan
+
+# Images rendered by imgproxy for cdn.nulllab.net (make html / make sync)
+cdn/
