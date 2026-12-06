@@ -12,20 +12,32 @@ links:
   website : https://lukyanov.net
 ---
 
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import image from './vladimir-lukyanov-profile-image-big.jpg'
 
-<div style={'width:100%; display: flex; margin: 0 auto;align-items: center;justify-content: center;padding-bottom: 15px;border-radius: 10px;overflow:hidden;'}>
-  <Image width={550} src={image} alt={'Vladimir Lukyanov'} style={{borderRadius: '10px'}} itemprop="image" />
+<div
+style={'width:100%; display: flex; margin: 0 auto;align-items: center;justify-content: center;'}>
+  <Picture layout="constrained" widths={[370, 640, 960, 1280]} src={image} alt={'Vladimir Lukyanov'} itemprop="image" style={'margin: 0;'} />
 </div>
 
-Vladimir Lukyanov is a results-driven software engineer with over a decade of experience architecting and optimizing systems for scalability, performance, and maintainability. His career spans full-stack development, cloud infrastructure, and algorithmic problem-solving, with a relentless focus on elegant solutions to real-world challenges.
+Vladimir Lukyanov is a results-driven software engineer with over a decade of experience architecting and optimizing
+systems for scalability, performance, and maintainability. His career spans full-stack development,
+cloud infrastructure, and algorithmic problem-solving,
+with a relentless focus on elegant solutions to real-world challenges.
 
-An active member of the open-source community, Vladimir maintains and contributes to projects on [GitHub](http://github.com/vladimirlukyanov), ranging from developer productivity tools to experimental machine learning implementations. His repositories reflect a philosophy of pragmatic engineering – emphasizing readability, modularity, and thorough documentation.
+An active member of the open-source community,
+Vladimir maintains and contributes to projects on [GitHub](http://github.com/vladimirlukyanov),
+ranging from developer productivity tools to experimental machine learning implementations.
+His repositories reflect a philosophy of pragmatic engineering – emphasizing readability, modularity,
+and thorough documentation.
 
-Professionally, Vladimir has collaborated with Fortune 500 companies, high-growth startups, and distributed teams. His expertise includes designing resilient microservices, streamlining CI/CD pipelines, and tackling performance bottlenecks in data-heavy applications.
+Professionally, Vladimir has collaborated with Fortune 500 companies, high-growth startups, and distributed teams.
+His expertise includes designing resilient microservices, streamlining CI/CD pipelines,
+and tackling performance bottlenecks in data-heavy applications.
 
-Beyond code, Vladimir is passionate about fostering tech talent. He mentors junior developers, writes technical articles, and occasionally speaks at meetups – advocating for best practices in software design and collaborative development.
+Beyond code, Vladimir is passionate about fostering tech talent. He mentors junior developers,
+writes technical articles, and occasionally speaks at meetups –
+advocating for best practices in software design and collaborative development.
 
 When offline, he’s likely tinkering with a new programming language, hiking, or reviewing obscure sci-fi novels.
 
