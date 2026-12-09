@@ -7,8 +7,8 @@ CACHE_CONTROL := 31536000# 1 year
 
 include .env
 
-# Reinstall the local astro-kompressor (see compose.yaml) before building
-BUILD := rm -rf node_modules/@nulllogic/astro-kompressor && npm i -f --no-audit --no-fund && npm run build
+# Reinstall the local astro-kompressor and astro-linkhound (see compose.yaml) before building
+BUILD := rm -rf node_modules/@nulllogic/astro-kompressor node_modules/@nulllogic/astro-linkhound && npm i -f --no-audit --no-fund && npm run build
 
 cloud:
 	@echo "[Applying TerraForm]"

@@ -15,9 +15,9 @@ services:
       context: .
       dockerfile: .config/docker/watch.Dockerfile
     image: nulllab
-    # The local astro-kompressor is copied into node_modules (backend/.npmrc), and npm
-    # keeps an old copy while the version is unchanged: drop it so `npm i` takes the latest build
-    command: sh -c "rm -rf node_modules/@nulllogic/astro-kompressor && npm i -f && npm run dev"
+    # The local astro-kompressor and astro-linkhound are copied into node_modules (backend/.npmrc),
+    # and npm keeps an old copy while the version is unchanged: drop them so `npm i` takes the latest build
+    command: sh -c "rm -rf node_modules/@nulllogic/astro-kompressor node_modules/@nulllogic/astro-linkhound && npm i -f && npm run dev"
     depends_on:
       imgproxy:
         condition: service_healthy
@@ -35,6 +35,8 @@ services:
       - ${SCSSLEON_DIR:-../scssleon}/scss:/app/src/styles/scss
       # astro-kompressor, installed from file:../../astro-kompressor (= /astro-kompressor here)
       - ${KOMPRESSOR_DIR:-../astro-kompressor}:/astro-kompressor:ro
+      # astro-linkhound, installed from file:../../astro-linkhound (= /astro-linkhound here)
+      - ${LINKHOUND_DIR:-../astro-linkhound}:/astro-linkhound:ro
     ports:
       - 127.0.0.1:4321:4321
 
