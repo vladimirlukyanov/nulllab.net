@@ -4,6 +4,7 @@ import CategoryLayout from '../../../layouts/category.astro'
 import {Image} from 'astro:assets'
 import LayoutBlog from '../../../layouts/blog.astro'
 import {words_limit} from "~/utils/text";
+import Headline from '~/components/headline/index.astro';
 
 export async function getStaticPaths() {
 
@@ -32,23 +33,10 @@ const {category, posts} = Astro.props
 <CategoryLayout title={category.data.title}
                 description={category.data.description}
                 featured_image={category.data?.image?.url}>
-    <div class="headline" slot="headline">
-        <div class="container xxl">
-            <div class="name">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18"
-                     height="18" viewBox="0 0 18 18" class="icon">
-                    <path fill="red" fill-rule="evenodd"
-                          d="M2 4h14l-3.063 5L16 14H2z"></path>
-                </svg>
-                <span>
-                            CATEGORY
-                        </span>
-            </div>
-            <div class="title">
-                {category.data.title}
-            </div>
-        </div>
-    </div>
+    <Headline slot="headline"
+              title={category.data.title}
+              description={category.data.description}
+              back={{href: '/category/', label: 'Back to all categories'}}/>
 
     <div class="categories" slot="default">
         <div class="container xxl">
@@ -171,60 +159,6 @@ const {category, posts} = Astro.props
         </div>
     </div>
 </CategoryLayout>
-
-<style lang="scss">
-  @use "sass:list";
-  @use "sass:string";
-  @use "sass:meta";
-  @use "sass:map";
-
-  @use "../../../styles/app.scss" as app;
-
-  @use "../../../styles/scss/mixins.scss" as mixins;
-  @use "../../../styles/scss/functions.scss" as functions;
-
-  $headline: (
-    display: flex,
-    width: 100%,
-    justify-content: start,
-    align-items: center,
-    text-align: left,
-    background: oklch(0.21 0.03 162.66),
-    padding-block: 2rem,
-    padding-inline: var(--padding-inline),
-    border-bottom: 1px solid oklch(0.25 0.04 161.59),
-    margin: 0 0 2rem 0,
-    _subclasses: (
-      '.name' : (
-        display: inline-flex,
-        align-items: center,
-        gap: 5px,
-        _subclasses : (
-          '.icon' : (
-            margin-top: 2px,
-          )
-        )
-      ),
-      '.title' : (
-        font-size: clamp(2rem,3.75vw,3rem),
-        text-transform: capitalize,
-        font-weight: 600,
-      )
-    ),
-    _responsive: (
-      md: (
-        padding-inline: 0,
-      ),
-    ),
-  );
-
-  @include mixins.generate-component(
-    $headline,
-    '.headline',
-    app.$config,
-    app.$theme
-  );
-</style>
 
 <style lang="scss">
   @use "sass:list";
