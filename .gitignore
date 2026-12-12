@@ -10,6 +10,7 @@ frontend/
 
 # generated types
 backend/.astro/
+backend/dist
 
 # dependencies
 backend/node_modules/
