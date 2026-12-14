@@ -5,7 +5,7 @@
 #   make sync    → build, upload cdn/ to cdn.nulllab.net, then the site to nulllab.net
 #
 # imgproxy reads the original images from backend/src and backend/public.
-# In dev the browser loads them from http://localhost:8080; in build Astro saves
+# In dev the browser loads them from http://localhost:8090; in build Astro saves
 # every variant to cdn/, which `make sync` uploads to cdn.nulllab.net.
 name: nulllab
 
@@ -25,7 +25,7 @@ services:
       ASTRO_TELEMETRY_DISABLED: 1
       INDEXNOW_KEY: ${INDEXNOW_KEY:-}
       IMGPROXY_URL: http://imgproxy:8080
-      IMGPROXY_PUBLIC_URL: http://localhost:${IMGPROXY_PORT:-8080}
+      IMGPROXY_PUBLIC_URL: http://localhost:${IMGPROXY_PORT:-8090}
       CDN_URL: ${CDN_URL:-https://cdn.nulllab.net}
       CDN_OUT_DIR: /cdn
     volumes:
@@ -38,7 +38,7 @@ services:
       # astro-linkhound, installed from file:../../astro-linkhound (= /astro-linkhound here)
       - ${LINKHOUND_DIR:-../astro-linkhound}:/astro-linkhound:ro
     ports:
-      - 127.0.0.1:4321:4321
+      - 127.0.0.1:4330:4321
 
   imgproxy:
     image: ghcr.io/imgproxy/imgproxy:v4
@@ -58,7 +58,7 @@ services:
       - ./backend/src:/images/src:ro
       - ./backend/public:/images/public:ro
     ports:
-      - 127.0.0.1:${IMGPROXY_PORT:-8080}:8080
+      - 127.0.0.1:${IMGPROXY_PORT:-8090}:8080
     healthcheck:
       test: ["CMD", "imgproxy", "health"]
       interval: 5s
