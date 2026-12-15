@@ -44,3 +44,6 @@ cloud/*.tfplan
 
 # Images rendered by imgproxy for cdn.nulllab.net (make html / make sync)
 cdn/
+
+# TMP
+/tmp
