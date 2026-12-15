@@ -1,1 +1,121 @@
-List of categories
+---
+import {getCollection} from 'astro:content'
+import CategoryLayout from '~/layouts/category.astro'
+import Headline from '~/components/headline/index.astro'
+import {SITE_TITLE} from '~/consts'
+
+const posts = await getCollection('blog')
+
+// Hidden categories (e.g. test content) stay out of the list
+const categories = (await getCollection('categories'))
+  .filter((category) => !category.data.hidden)
+  .map((category) => ({
+    category,
+    count: posts.filter((post) => post.data.categories.some((cat) => cat.id === category.id)).length,
+  }))
+  .sort((a, b) => b.count - a.count || a.category.data.title.localeCompare(b.category.data.title))
+
+const title = 'Categories'
+const description = 'Browse NullLab by topic: anime reviews, front-end development notes and research experiments.'
+---
+<CategoryLayout title={title} head_title={`All categories | ${SITE_TITLE}`} description={description}>
+    <Headline slot="headline" title={title} description={description}/>
+
+    <div class="category-list" slot="default">
+        <div class="container xxl">
+            <ul class="grid">
+              {categories.map(({category, count}) => (
+                      <li class="card">
+                          <h2 class="title">
+                              <a href={`/category/${category.id}/`}>{category.data.title}</a>
+                          </h2>
+                        {category.data.description && <p class="description">{category.data.description}</p>}
+                          <span class="count">
+                            {count === 0 ? 'No posts yet' : `${count} ${count === 1 ? 'post' : 'posts'}`}
+                          </span>
+                      </li>
+              ))}
+            </ul>
+        </div>
+    </div>
+</CategoryLayout>
+
+<style lang="scss">
+  @use "sass:string";
+
+  @use "~/styles/app.scss" as app;
+  @use "~/styles/scss/mixins.scss" as mixins;
+
+  $category-list: (
+    _subclasses: (
+      '.grid' : (
+        display: grid,
+        grid-template-columns: 1fr,
+        gap: 1rem,
+        margin: 0,
+        padding: 0,
+        list-style: none,
+        _responsive: (
+          md: (
+            grid-template-columns: repeat(2, 1fr),
+          ),
+          lg: (
+            grid-template-columns: repeat(3, 1fr),
+          ),
+        ),
+      ),
+      '.card' : (
+        position: relative,
+        display: flex,
+        flex-direction: column,
+        gap: .75rem,
+        padding: 1.5rem,
+        border-radius: .5rem,
+        transition: string.unquote('border-color .2s ease'),
+        _colors: (
+          light: (
+            border: 1px solid oklch(0.8804 0.011 256.7),
+          ),
+          dark: (
+            border: 1px solid oklch(0.3897 0.0676 149.8),
+          ),
+        ),
+        _subclasses: (
+          '&:hover, &:focus-within' : (
+            border-color: currentColor,
+          ),
+          '.title' : (
+            margin: 0,
+            font-size: 1.5rem,
+            line-height: 1.2,
+            _subclasses: (
+              // The whole card is clickable through the title link
+              'a::after' : (
+                content: '""',
+                position: absolute,
+                inset: 0,
+                border-radius: inherit,
+              ),
+            ),
+          ),
+          '.description' : (
+            margin: 0,
+            line-height: 1.5,
+          ),
+          '.count' : (
+            margin-top: auto,
+            font-size: .875rem,
+            color: oklch(0.6085 0.0073 17.36),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  @include mixins.generate-component(
+    $category-list,
+    '.category-list',
+    app.$config,
+    app.$theme
+  );
+</style>

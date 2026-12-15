@@ -6,14 +6,14 @@ import {SITE_TITLE, SITE_DESCRIPTION} from "../consts";
 import Header from "~/components/header/index.astro";
 import Footer from "~/components/footer/index.astro";
 
-const {title, description, published_date, updated_date, featured_image, canonical} = Astro.props;
+const {title, description, published_date, updated_date, featured_image, canonical, head_title} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
     <Head
-            title={ title + ' | ' + SITE_TITLE + ' ' + 'category'}
+            title={head_title ?? title + ' | ' + SITE_TITLE + ' ' + 'category'}
             description={description}
             featured_image={featured_image}
             published_date={published_date}
