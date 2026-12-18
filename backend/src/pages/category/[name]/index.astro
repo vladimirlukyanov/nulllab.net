@@ -205,8 +205,11 @@ const { category, posts } = Astro.props;
     )
   );
 
-  // Post image frame, same as the homepage (hot_news)
+  // Post image frame + hover effect, same as the homepage (hot_news): only
+  // hovering the image triggers it. Zoom only for fine pointers and when
+  // reduced motion isn't requested.
   $post-image: (
+    --image-zoom: scale(1.0925),
     _subclasses: (
       '.image' : (
         position: relative,
@@ -233,30 +236,22 @@ const { category, posts } = Astro.props;
             display: block,
             z-index: 2,
           ),
+          // Gradient is always there, faded in (gradients can't be transitioned)
+          '&:hover:after' : (
+            opacity: 1,
+          ),
+          '&:hover .img' : (
+            _atrule : (
+              '@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)' : (
+                transform: var(--image-zoom),
+              )
+            ),
+          ),
         ),
       ),
     ),
   );
 
-  // Homepage hover effect (zoom + gradient overlay), set on .post so hovering
-  // the image or the title, or keyboard-focusing the title, triggers it.
-  // Zoom only for fine pointers and when reduced motion isn't requested.
-  $post-hover: (
-    --image-zoom: scale(1.0925),
-    _subclasses: (
-      // Gradient is always there, faded in (gradients can't be transitioned)
-      '&:has(a:hover, a:focus-visible) .image:after' : (
-        opacity: 1,
-      ),
-      '&:has(a:hover, a:focus-visible) .img' : (
-        _atrule : (
-          '@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)' : (
-            transform: var(--image-zoom),
-          )
-        ),
-      ),
-    ),
-  );
 
   $categories: (
     _subclasses: (
@@ -278,7 +273,7 @@ const { category, posts } = Astro.props;
           '.posts' : (
             _subclasses: (
               /***/
-              '.post' : map.deep-merge($post-hover, (
+              '.post' : (
                 display: grid,
                 grid-template-columns: 1fr,
                 grid-gap: 1rem,
@@ -315,7 +310,7 @@ const { category, posts } = Astro.props;
                     )
                   )
                 )
-              )),
+              ),
             ),
           ),
           '.sidebar': (
