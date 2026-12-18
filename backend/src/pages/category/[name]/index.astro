@@ -1,34 +1,34 @@
 ---
-import {getCollection} from 'astro:content'
-import CategoryLayout from '../../../layouts/category.astro'
-import {Image} from 'astro:assets'
-import LayoutBlog from '../../../layouts/blog.astro'
-import {words_limit} from "~/utils/text";
+import { getCollection } from 'astro:content';
+import CategoryLayout from '../../../layouts/category.astro';
+import { Image, Picture } from 'astro:assets';
+import LayoutBlog from '../../../layouts/blog.astro';
+import { words_limit } from '~/utils/text';
 import Headline from '~/components/headline/index.astro';
 
-export async function getStaticPaths() {
+export async function getStaticPaths () {
 
   const posts = (await getCollection('blog')).sort(
     (a, b) => b.data.published_date.valueOf() - a.data.published_date.valueOf(),
-  )
+  );
 
-  const categories = await getCollection('categories')
+  const categories = await getCollection('categories');
 
   return categories.map((category) => {
 
     return {
-      params: {name: category.id},
+      params: { name: category.id },
       props: {
         category: category,
         posts: posts.filter((post) => {
-          return post.data.categories.some(cat => cat.id === category.id)
+          return post.data.categories.some(cat => cat.id === category.id);
         }),
       },
-    }
-  })
+    };
+  });
 }
 
-const {category, posts} = Astro.props
+const { category, posts } = Astro.props;
 ---
 <CategoryLayout title={category.data.title}
                 description={category.data.description}
@@ -36,7 +36,7 @@ const {category, posts} = Astro.props
     <Headline slot="headline"
               title={category.data.title}
               description={category.data.description}
-              back={{href: '/category/', label: 'Back to all categories'}}/>
+              back={{ href: '/category/', label: 'Back to all categories' }}/>
 
     <div class="categories" slot="default">
         <div class="container xxl">
@@ -52,23 +52,34 @@ const {category, posts} = Astro.props
                                 {post.data.image?.url &&
                                         <div class="left">
                                             <a href={`/${post.id.substring(
-                                              5)}/`} title={post.data.title}>
-                                                <Image src={post.data.image?.url}
-                                                       alt={'11'} class="image"
-                                                       width={390}
-                                                       fit={'cover'}
-                                                />
+                                              5)}/`} class="link" tabindex="-1"
+                                               aria-hidden="true">
+                                                <span class="image">
+                                                    <Picture
+                                                            class="img"
+                                                            width={370}
+                                                            widths={[370]}
+                                                            layout={'full-width'}
+                                                            formats={['webp']}
+                                                            src={post.data.image.url}
+                                                            alt={post.data.image.alt}
+                                                            fetchpriority={'high'}
+                                                            loading={'lazy'}
+                                                    />
+                                                </span>
                                             </a>
                                         </div>
                                 }
                                   <div class="right">
                                       <h3 class="title">
-                                          <a href={`/${post.id.substring(5)}/`}>{post.data.title}</a>
+                                          <a href={`/${post.id.substring(
+                                            5)}/`}>{post.data.title}</a>
                                       </h3>
                                       <div>
-                                          <span class="description">{words_limit(post.data.description, 60, {
-                                            appendEllipsis: true
-                                          })}</span>
+                                          <span class="description">{words_limit(
+                                            post.data.description, 60, {
+                                              appendEllipsis: true,
+                                            })}</span>
                                           <time class="date"
                                                 datetime={post.data.published_date.toISOString()}>
                                             {
@@ -83,7 +94,7 @@ const {category, posts} = Astro.props
                                       </div>
                                   </div>
                               </div>
-                      )
+                      );
                     }) : posts.map((post) => {
 
                       // @TODO fix line-height font issue
@@ -93,23 +104,34 @@ const {category, posts} = Astro.props
                                 {post.data.image?.url &&
                                         <div class="left">
                                             <a href={`/${post.id.substring(
-                                              5)}/`} title={post.data.title}>
-                                                <Image src={post.data.image?.url}
-                                                       alt={'11'} class="image"
-                                                       width={390}
-                                                       fit={'cover'}
-                                                />
+                                              5)}/`} class="link" tabindex="-1"
+                                               aria-hidden="true">
+                                                <span class="image">
+                                                    <Picture
+                                                            class="img"
+                                                            width={370}
+                                                            widths={[370]}
+                                                            layout={'full-width'}
+                                                            formats={['webp']}
+                                                            src={post.data.image.url}
+                                                            alt={post.data.image.alt}
+                                                            fetchpriority={'high'}
+                                                            loading={'lazy'}
+                                                    />
+                                                </span>
                                             </a>
                                         </div>
                                 }
                                   <div class="right">
                                       <h3 class="title">
-                                          <a href={`/${post.id.substring(5)}/`}>{post.data.title}</a>
+                                          <a href={`/${post.id.substring(
+                                            5)}/`}>{post.data.title}</a>
                                       </h3>
                                       <div>
-                                          <span class="description">{words_limit(post.data.description, 60, {
-                                            appendEllipsis: true
-                                          })}</span>
+                                          <span class="description">{words_limit(
+                                            post.data.description, 60, {
+                                              appendEllipsis: true,
+                                            })}</span>
                                           <time class="date"
                                                 datetime={post.data.published_date.toISOString()}>
                                             {
@@ -124,7 +146,7 @@ const {category, posts} = Astro.props
                                       </div>
                                   </div>
                               </div>
-                      )
+                      );
                     })
                   }
                   {posts.length > 10 &&
@@ -183,6 +205,59 @@ const {category, posts} = Astro.props
     )
   );
 
+  // Post image frame, same as the homepage (hot_news)
+  $post-image: (
+    _subclasses: (
+      '.image' : (
+        position: relative,
+        display: block,
+        overflow: hidden,
+        border-radius: 0.5rem,
+        box-shadow: string.unquote('oklch(0 0 0 / 0) 0px 0px 0px 0px, oklch(0 0 0 / 0) 0px 0px 0px 0px, oklch(0 0 0 / 0) 0px 0px 0px 0px, oklch(0 0 0 / 0) 0px 0px 0px 0px, oklch(0 0 0 / 0.1) 0px 4px 6px -1px, oklch(0 0 0 / 0.1) 0px 2px 4px -2px'),
+        _subclasses: (
+          '.img' : (
+            display: block,
+            transition-property: transform,
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1),
+            transition-duration: .5s,
+          ),
+          '&:after' : (
+            content: '',
+            background-image: string.unquote('linear-gradient(oklch(0.28 0.05 160.39 / 0.2), oklch(0 0 0 / 0.46))'),
+            opacity: 0,
+            transition-property: opacity,
+            transition-timing-function: cubic-bezier(.4, 0, .2, 1),
+            transition-duration: .5s,
+            position: absolute,
+            inset: 0,
+            display: block,
+            z-index: 2,
+          ),
+        ),
+      ),
+    ),
+  );
+
+  // Homepage hover effect (zoom + gradient overlay), set on .post so hovering
+  // the image or the title, or keyboard-focusing the title, triggers it.
+  // Zoom only for fine pointers and when reduced motion isn't requested.
+  $post-hover: (
+    --image-zoom: scale(1.0925),
+    _subclasses: (
+      // Gradient is always there, faded in (gradients can't be transitioned)
+      '&:has(a:hover, a:focus-visible) .image:after' : (
+        opacity: 1,
+      ),
+      '&:has(a:hover, a:focus-visible) .img' : (
+        _atrule : (
+          '@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)' : (
+            transform: var(--image-zoom),
+          )
+        ),
+      ),
+    ),
+  );
+
   $categories: (
     _subclasses: (
       /***/
@@ -203,7 +278,7 @@ const {category, posts} = Astro.props
           '.posts' : (
             _subclasses: (
               /***/
-              '.post' : (
+              '.post' : map.deep-merge($post-hover, (
                 display: grid,
                 grid-template-columns: 1fr,
                 grid-gap: 1rem,
@@ -221,14 +296,7 @@ const {category, posts} = Astro.props
                   '&:last-child' : (
                     margin: 0,
                   ),
-                  '.left' : (
-                    _subclasses: (
-                      '.image' : (
-                        border-radius: 0.5rem,
-                        box-shadow: string.unquote('oklch(0 0 0 / 0) 0px 0px 0px 0px, oklch(0 0 0 / 0) 0px 0px 0px 0px, oklch(0 0 0 / 0) 0px 0px 0px 0px, oklch(0 0 0 / 0) 0px 0px 0px 0px, oklch(0 0 0 / 0.1) 0px 4px 6px -1px, oklch(0 0 0 / 0.1) 0px 2px 4px -2px'),
-                      )
-                    )
-                  ),
+                  '.left' : $post-image,
                   '.right' : (
                     /***/
                     _subclasses: (
@@ -247,7 +315,7 @@ const {category, posts} = Astro.props
                     )
                   )
                 )
-              ),
+              )),
             ),
           ),
           '.sidebar': (

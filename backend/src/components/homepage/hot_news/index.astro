@@ -525,11 +525,17 @@ const posts_column_3 = posts.filter(
                 transition-duration: .5s,
                 transform: scale(1),
               ),
+              // Gradient is always there, faded in on hover (gradients can't be transitioned)
               '&:hover:after' : (
-                background-image: string.unquote('linear-gradient(oklch(0.28 0.05 160.39 / 0.2), oklch(0 0 0 / 0.46))'),
+                opacity: 1,
               ),
               '&:after' : (
                 content: '',
+                background-image: string.unquote('linear-gradient(oklch(0.28 0.05 160.39 / 0.2), oklch(0 0 0 / 0.46))'),
+                opacity: 0,
+                transition-property: opacity,
+                transition-timing-function: cubic-bezier(.4, 0, .2, 1),
+                transition-duration: .5s,
                 position: absolute,
                 inset: 0,
                 display: block,
@@ -621,12 +627,26 @@ const posts_column_3 = posts.filter(
                       )
                     ),
                   ),
+                  // Readability gradient, always on
+                  '&:before' : (
+                    content: '',
+                    background-image: string.unquote('linear-gradient(-180deg, oklch(0 0 0 / 0.01) 65%, oklch(0 0 0 / 0.75) 82%, oklch(0 0 0 / 0.85) 100%)'),
+                    position: absolute,
+                    inset: 0,
+                    display: block,
+                    z-index: 2,
+                  ),
+                  // Hover gradient, layered above and faded in
                   '&:hover:after' : (
-                    background-image: string.unquote('linear-gradient(oklch(0.1607 0.0347 141.59 / 0.25), oklch(0 0 0))'),
+                    opacity: 1,
                   ),
                   '&:after' : (
                     content: '',
-                    background-image: string.unquote('linear-gradient(-180deg, oklch(0 0 0 / 0.01) 65%, oklch(0 0 0 / 0.75) 82%, oklch(0 0 0 / 0.85) 100%)'),
+                    background-image: string.unquote('linear-gradient(oklch(0.1607 0.0347 141.59 / 0.25), oklch(0 0 0))'),
+                    opacity: 0,
+                    transition-property: opacity,
+                    transition-timing-function: cubic-bezier(.4, 0, .2, 1),
+                    transition-duration: .5s,
                     position: absolute,
                     inset: 0,
                     display: block,
@@ -769,11 +789,17 @@ const posts_column_3 = posts.filter(
                 transition-duration: .5s,
                 transform: scale(1),
               ),
+              // Gradient is always there, faded in on hover (gradients can't be transitioned)
               '&:hover:after' : (
-                background-image: string.unquote('linear-gradient(oklch(0.28 0.05 160.39 / 0.2), oklch(0 0 0 / 0.46))'),
+                opacity: 1,
               ),
               '&:after' : (
                 content: '',
+                background-image: string.unquote('linear-gradient(oklch(0.28 0.05 160.39 / 0.2), oklch(0 0 0 / 0.46))'),
+                opacity: 0,
+                transition-property: opacity,
+                transition-timing-function: cubic-bezier(.4, 0, .2, 1),
+                transition-duration: .5s,
                 position: absolute,
                 inset: 0,
                 display: block,
@@ -911,11 +937,17 @@ const posts_column_3 = posts.filter(
                 transition-duration: .5s,
                 transform: scale(1),
               ),
+              // Gradient is always there, faded in on hover (gradients can't be transitioned)
               '&:hover:after' : (
-                background-image: string.unquote('linear-gradient(oklch(0.28 0.05 160.39 / 0.2), oklch(0 0 0 / 0.46))'),
+                opacity: 1,
               ),
               '&:after' : (
                 content: '',
+                background-image: string.unquote('linear-gradient(oklch(0.28 0.05 160.39 / 0.2), oklch(0 0 0 / 0.46))'),
+                opacity: 0,
+                transition-property: opacity,
+                transition-timing-function: cubic-bezier(.4, 0, .2, 1),
+                transition-duration: .5s,
                 position: absolute,
                 inset: 0,
                 display: block,
