@@ -22,9 +22,8 @@ const posts_column_3 = posts.filter(
                   switch (post.data?.composition?.news?.block) {
                     case 'big':
                       return (
-                              <div class="post big" role="list"
-                                   aria-label="Posts list" itemscope
-                                   itemtype="https://schema.org/ItemList">
+                              <div class="post big" itemscope
+                                   itemtype="https://schema.org/BlogPosting">
                                   <meta itemprop="headline"
                                         content={post.data.title}/>
                                   <meta itemprop="image"
