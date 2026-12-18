@@ -14,6 +14,8 @@ Preferred-Languages: en
 # Link to security policy page
 Policy: ${import.meta.env.SITE}/privacy-policy
 
+Contact: mailto:vladimir@lukyanov.net
+
 `.trim();
 
 export const GET: APIRoute = () => {
