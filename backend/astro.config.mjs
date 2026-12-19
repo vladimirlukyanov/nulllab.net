@@ -32,10 +32,8 @@ export default defineConfig({
     }),
     sitemap({
       // Keep only canonical, indexable URLs in the sitemap:
-      // - /iframe/… are noindex embed fragments
-      // - /category/<name>/1/ duplicates /category/<name>/ (canonical points there)
-      filter: (page) =>
-        !page.includes('/iframe/') && !/\/category\/[^/]+\/1\/?$/.test(page),
+      // /iframe/… are noindex embed fragments
+      filter: (page) => !page.includes('/iframe/'),
     }),
     // Images: imgproxy (live in dev; in build, files in cdn/ for cdn.nulllab.net)
     // SVG: SVGO on the SVG files of the build
