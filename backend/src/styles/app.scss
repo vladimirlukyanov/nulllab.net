@@ -45,9 +45,17 @@
           )
         )
       )
+    ),
+    content : (
+      // Article images fill the column
+      img : (
+        width: 100%,
+      )
     )
   )
 );
 
 $config: config.$config;
-$theme: theme.$theme;
+// Images: drop scssleon's `width: auto`. It overrides the width attribute, so images
+// are 0x0 until they load and then push the page down (Cumulative Layout Shift)
+$theme: map.deep-remove(theme.$theme, 'html', 'img', 'width');

@@ -19,12 +19,19 @@ const build_canonical = (path: string) => {
 }
 
 const canonical_url = canonical === false ? null : build_canonical(canonical ?? Astro.url.pathname)
+
+// Images are on the CDN in builds only (dev: local imgproxy). Same default as astro.config.mjs
+const cdn_origin = import.meta.env.PROD
+  ? new URL(process.env.CDN_URL ?? 'https://cdn.nulllab.net').origin
+  : null
 ---
 
 <!-- |–––––––––––––––––––– NullLab ⚡ Development & Research | made with ❤️ ––––-––––––––––––––––––––-| -->
 <!-- Global Metadata -->
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
+{/* Connect to the CDN before the first image is found. No `crossorigin`: images are not CORS requests */}
+{cdn_origin && <link rel="preconnect" href={cdn_origin}/>}
 <title>{title}</title>
 {canonical_url && <link rel="canonical" href={canonical_url}/>}
 
