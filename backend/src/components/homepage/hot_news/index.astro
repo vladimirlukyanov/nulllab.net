@@ -1,6 +1,6 @@
 ---
 import FormattedDate from '../../FormattedDate.astro'
-import { Image, Picture } from 'astro:assets'
+import { Picture } from 'astro:assets'
 import { words_limit } from '~/utils/text'
 
 const { posts } = Astro.props
@@ -11,6 +11,42 @@ const posts_column_2 = posts.filter(
   (post) => post.data?.composition?.news?.column === 2)
 const posts_column_3 = posts.filter(
   (post) => post.data?.composition?.news?.column === 3)
+
+// Image settings per card type. `sizes` = how wide the image is shown (see the grid below);
+// it must be set here: Astro doesn't add its default to <source>, and without it the
+// browser assumes 100vw and downloads the largest file.
+const image_defaults = {
+  formats: ['avif', 'webp'],
+  quality: 55,
+  loading: 'lazy',
+} as const
+
+const big_image = {
+  ...image_defaults,
+  layout: 'full-width',
+  width: 410,
+  widths: [320, 480, 640, 820],
+  sizes: '(min-width: 1024px) 320px, calc(100vw - 2rem)',
+} as const
+
+const medium_image = {
+  ...image_defaults,
+  layout: 'constrained',
+  width: 370,
+  widths: [140, 280, 420, 600],
+  sizes: '(min-width: 768px) and (max-width: 1023px) 300px, 140px',
+} as const
+
+// Largest element of the page (LCP): load it right away
+const featured_image = {
+  ...image_defaults,
+  layout: 'constrained',
+  width: 960,
+  widths: [420, 640, 860, 1280],
+  sizes: '(min-width: 1536px) 856px, (min-width: 1200px) calc(100vw - 712px), (min-width: 1024px) 488px, calc(100vw - 2rem)',
+  loading: 'eager',
+  fetchpriority: 'high',
+} as const
 ---
 <section class="hot" itemscope itemtype="https://schema.org/CollectionPage">
     <div class="container xxl">
@@ -35,17 +71,9 @@ const posts_column_3 = posts.filter(
                                                 <span class="image">
                                                     <Picture
                                                             class="img"
-                                                            width={410}
-                                                            widths={[
-                                                              370,
-                                                              410,
-                                                              820]}
-                                                            layout={'full-width'}
-                                                            formats={['webp']}
+                                                            {...big_image}
                                                             src={post.data.image.url}
                                                             alt={post.data.image.alt}
-                                                            fetchpriority={'high'}
-                                                            loading={'lazy'}
                                                     />
                                                 </span>
                                       <span class="title">{post.data.short_description ??
@@ -68,14 +96,9 @@ const posts_column_3 = posts.filter(
                                                 <span class="image">
                                                     <Picture
                                                             class="img"
-                                                            width={370}
-                                                            layout="constrained"
-                                                            widths={[370]}
-                                                            formats={['webp']}
+                                                            {...medium_image}
                                                             src={post.data.image.url}
                                                             alt={post.data.image.alt}
-                                                            fetchpriority={'high'}
-                                                            loading={'lazy'}
                                                     />
                                                 </span>
                                   </a>
@@ -118,10 +141,7 @@ const posts_column_3 = posts.filter(
                                                 <span class="image">
                                                     <Picture
                                                             class="img"
-                                                            width={370}
-                                                            layout="constrained"
-                                                            widths={[370]}
-                                                            formats={['webp']}
+                                                            {...big_image}
                                                             src={post.data.image.url}
                                                             alt={post.data.image.alt}
                                                     />
@@ -160,19 +180,10 @@ const posts_column_3 = posts.filter(
                                    title={post.data.title}>
                                             <span class="image">
                                                 <Picture
-                                                        src={post.data.image.url}
-                                                        formats={['webp']}
-                                                        width={960}
-                                                        layout="constrained"
-                                                        widths={[
-                                                          370,
-                                                          640,
-                                                          960,
-                                                          1280]}
-                                                        fetchpriority={'high'}
-                                                        alt={post.data.image.alt}
                                                         class="img"
-                                                        loading={'lazy'}
+                                                        {...featured_image}
+                                                        src={post.data.image.url}
+                                                        alt={post.data.image.alt}
                                                 />
                                             </span>
                                     <span class="text">
@@ -198,13 +209,7 @@ const posts_column_3 = posts.filter(
                                                     <span class="image">
                                                         <Picture
                                                                 class="img"
-                                                                width={410}
-                                                                widths={[
-                                                                  370,
-                                                                  410,
-                                                                  820]}
-                                                                layout={'full-width'}
-                                                                formats={['webp']}
+                                                                {...big_image}
                                                                 src={post.data.image.url}
                                                                 alt={post.data.image.alt}
                                                         />
@@ -232,8 +237,7 @@ const posts_column_3 = posts.filter(
                                                     <span class="image">
                                                         <Picture
                                                                 class="img"
-                                                                width={370}
-                                                                formats={['webp']}
+                                                                {...medium_image}
                                                                 src={post.data.image.url}
                                                                 alt={post.data.image.alt}
                                                         />
@@ -278,8 +282,7 @@ const posts_column_3 = posts.filter(
                                                     <span class="image">
                                                         <Picture
                                                                 class="img"
-                                                                width={370}
-                                                                formats={['webp']}
+                                                                {...big_image}
                                                                 src={post.data.image.url}
                                                                 alt={post.data.image.alt}
                                                         />
@@ -316,13 +319,7 @@ const posts_column_3 = posts.filter(
                                                 <span class="image">
                                                     <Picture
                                                             class="img"
-                                                            width={410}
-                                                            widths={[
-                                                              370,
-                                                              410,
-                                                              820]}
-                                                            layout={'full-width'}
-                                                            formats={['webp']}
+                                                            {...big_image}
                                                             src={post.data.image.url}
                                                             alt={post.data.image.alt}
                                                     />
@@ -347,8 +344,7 @@ const posts_column_3 = posts.filter(
                                                 <span class="image">
                                                     <Picture
                                                             class="img"
-                                                            width={370}
-                                                            formats={['webp']}
+                                                            {...medium_image}
                                                             src={post.data.image.url}
                                                             alt={post.data.image.alt}
                                                     />
@@ -393,8 +389,7 @@ const posts_column_3 = posts.filter(
                                                 <span class="image">
                                                     <Picture
                                                             class="img"
-                                                            width={370}
-                                                            formats={['webp']}
+                                                            {...big_image}
                                                             src={post.data.image.url}
                                                             alt={post.data.image.alt}
                                                     />
