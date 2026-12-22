@@ -1,8 +1,9 @@
 # NullLab: Astro + imgproxy
 #
-#   make watch   → docker compose up             (dev server on http://localhost:4321)
-#   make html    → docker compose run astro build (site → frontend/, images → cdn/)
-#   make sync    → build, upload cdn/ to cdn.nulllab.net, then the site to nulllab.net
+#   make watch     → docker compose up             (dev server on http://localhost:4321)
+#   make html      → docker compose run astro build (site → frontend/, images → cdn/, unused ones deleted)
+#   make cdn-check → compare cdn/ with cdn.nulllab.net, changes nothing
+#   make sync      → build, upload what is new, then delete what is no longer used
 #
 # imgproxy reads the original images from backend/src and backend/public.
 # In dev the browser loads them from http://localhost:8090; in build Astro saves
