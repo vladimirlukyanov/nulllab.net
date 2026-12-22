@@ -5,10 +5,12 @@ import { getImage } from 'astro:assets'
 
 // Responsive image with few files on the CDN: AVIF in `widths` + one WebP fallback
 // (astro's <Picture> repeats every width for every format, fallback included).
-// Defaults fit article images; pass `widths` and `sizes` for anything narrower.
+// Shown at `width` (default: the original's width), never wider than its container.
+// Defaults fit article images; pass `widths` and `sizes` for other places.
 interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'width' | 'height'> {
   src: ImageMetadata
   alt: string
+  width?: number
   widths?: number[]
   fallback?: number
 }
@@ -16,9 +18,11 @@ interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'width' |
 const {
   src,
   alt,
+  width: shown = src.width,
   widths = [640, 960, 1280],
   fallback = 960,
-  sizes = '(min-width: 1536px) 1053px, (min-width: 768px) 67vw, calc(100vw - 2rem)',
+  // Article column, or the image itself when it is narrower than the column
+  sizes = `(min-width: 1536px) min(${shown}px, 1053px), (min-width: 768px) min(${shown}px, 67vw), min(${shown}px, calc(100vw - 2rem))`,
   loading = 'lazy',
   decoding = 'async',
   ...attrs
@@ -27,7 +31,10 @@ const {
 // Never wider than the original; a smaller original is used at its own width
 const max = Math.max(...widths)
 const targets = [...widths.filter((width) => width < src.width), Math.min(max, src.width)]
-const unique = [...new Set(targets)].sort((a, b) => a - b)
+const sorted = [...new Set(targets)].sort((a, b) => a - b)
+// Twice the shown width is enough for sharp screens: skip larger files
+const enough = sorted.findIndex((width) => width >= shown * 2)
+const unique = enough === -1 ? sorted : sorted.slice(0, enough + 1)
 
 // GIF: one animated WebP, resizing barely makes it smaller
 const is_animated = src.format === 'gif'
@@ -47,6 +54,6 @@ const img = await getImage({
 ---
 <picture>
   {variants.length > 0 && <source type="image/avif" srcset={variants.join(', ')} sizes={sizes}/>}
-    <img {...attrs} src={img.src} alt={alt} width={img.attributes.width}
-         height={img.attributes.height} loading={loading} decoding={decoding}/>
+    <img {...attrs} src={img.src} alt={alt} width={shown}
+         height={Math.round(shown * src.height / src.width)} loading={loading} decoding={decoding}/>
 </picture>
