@@ -1,0 +1,52 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import type { ImageMetadata } from 'astro'
+import { getImage } from 'astro:assets'
+
+// Responsive image with few files on the CDN: AVIF in `widths` + one WebP fallback
+// (astro's <Picture> repeats every width for every format, fallback included).
+// Defaults fit article images; pass `widths` and `sizes` for anything narrower.
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'width' | 'height'> {
+  src: ImageMetadata
+  alt: string
+  widths?: number[]
+  fallback?: number
+}
+
+const {
+  src,
+  alt,
+  widths = [640, 960, 1280],
+  fallback = 960,
+  sizes = '(min-width: 1536px) 1053px, (min-width: 768px) 67vw, calc(100vw - 2rem)',
+  loading = 'lazy',
+  decoding = 'async',
+  ...attrs
+} = Astro.props
+
+// Never wider than the original; a smaller original is used at its own width
+const max = Math.max(...widths)
+const targets = [...widths.filter((width) => width < src.width), Math.min(max, src.width)]
+const unique = [...new Set(targets)].sort((a, b) => a - b)
+
+// GIF: one animated WebP, resizing barely makes it smaller
+const is_animated = src.format === 'gif'
+
+const variants = is_animated ? [] : await Promise.all(
+  unique.map(async (width) => {
+    const image = await getImage({ src, width, format: 'avif', quality: 55 })
+    return `${image.src} ${width}w`
+  }),
+)
+
+const img = await getImage({
+  src,
+  width: is_animated ? src.width : Math.min(fallback, src.width),
+  format: 'webp',
+})
+---
+<picture>
+  {variants.length > 0 && <source type="image/avif" srcset={variants.join(', ')} sizes={sizes}/>}
+    <img {...attrs} src={img.src} alt={alt} width={img.attributes.width}
+         height={img.attributes.height} loading={loading} decoding={decoding}/>
+</picture>

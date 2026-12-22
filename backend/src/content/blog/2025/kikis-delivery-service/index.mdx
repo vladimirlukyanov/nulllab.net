@@ -27,7 +27,7 @@ related_posts :
 - 2025/the-wind-rises
 ---
 
-import { Picture } from 'astro:assets';
+import Image from '~/components/image/index.astro';
 
 import image from './kikis-delivery-service.jpg'
 import image2 from './kikis-delivery-service-overview.jpg'
@@ -37,23 +37,13 @@ import image5 from './kikis-delivery-service-characters.jpg'
 import image6 from './kikis-delivery-service-themes.jpg'
 import image7 from './kikis-delivery-service-works-today.jpg'
 
-<Picture
-  width={1200}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image} alt="Kiki's Delivery Service" />
+<Image src={image} alt="Kiki's Delivery Service"/>
 
 ## Overview
 
 *Kiki's Delivery Service* is the kind of movie that feels like a cozy afternoon wrapped in a blanket. It’s gentle, whimsical, and surprisingly thoughtful for a story about a teenage witch starting her first job.
 
-<Picture
-  width={1500}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280, 1580]}
-  src={image2} alt="Kiki's Delivery Service – Overview" />
+<Image src={image2} alt="Kiki's Delivery Service – Overview"/>
 
 The film follows **Kiki**, a 13-year-old witch who leaves home – tradition demands it – to spend a year living independently in a new town. Armed with a broom, a stubborn streak, and her sarcastic black cat Jiji, she starts a flying delivery service.
 
@@ -71,12 +61,7 @@ No villains.
 No world-ending danger.
 No magical tournament arcs.
 
-<Picture
-  width={1280}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image3} alt="Kiki's Delivery Service – Story" />
+<Image src={image3} alt="Kiki's Delivery Service – Story"/>
 
 Instead, the story focuses on:
 
@@ -95,12 +80,7 @@ The movie understands something many coming-of-age stories forget:
 
 ## The World: quietly beautiful
 
-<Picture
-  width={640}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image4} alt="Kiki's Delivery Service – World" />
+<Image src={image4} alt="Kiki's Delivery Service – World"/>
 
 The city Kiki moves to feels alive in the most comforting way possible.
 
@@ -122,12 +102,7 @@ It feels lived-in.
 
 The characters are delightfully grounded.
 
-<Picture
-  width={1200}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image5} alt="Kiki's Delivery Service – Characters" />
+<Image src={image5} alt="Kiki's Delivery Service – Characters"/>
 
 **Kiki**
 Energetic, optimistic, and occasionally overwhelmed. She’s one of the most relatable protagonists in animation because she isn’t perfect. She tries, fails, doubts herself, and keeps going anyway.
@@ -157,12 +132,7 @@ Which is exactly what a story about flying should feel like.
 
 Underneath its cheerful surface, the film explores themes that resonate deeply:
 
-<Picture
-  width={1280}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image6} alt="Kiki's Delivery Service – Themes" />
+<Image src={image6} alt="Kiki's Delivery Service – Themes"/>
 
 **Independence**
 Leaving home sounds exciting… until you're actually alone.
@@ -182,12 +152,7 @@ It's a surprisingly honest portrayal of early adulthood disguised as a children'
 
 Decades after its release, *Kiki's Delivery Service* still feels timeless.
 
-<Picture
-  width={1280}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image7} alt="Kiki's Delivery Service – Why It Still Works Today" />
+<Image src={image7} alt="Kiki's Delivery Service – Why It Still Works Today"/>
 
 That’s because its core struggles are universal:
 

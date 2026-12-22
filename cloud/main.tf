@@ -40,7 +40,7 @@ module "website-static-cloudfront-s3" {
       }
 
       headers = {
-        content_security_policy = "frame-src youtube.com www.youtube.com www.youtube-nocookie.com; frame-ancestors 'none'; default-src 'none'; img-src * data:; script-src 'self' 'unsafe-inline' www.youtube.com www.youtube-nocookie.com; style-src 'self' 'unsafe-inline'; object-src 'none' ; manifest-src 'self'"
+        content_security_policy = "frame-src youtube.com www.youtube.com www.youtube-nocookie.com; frame-ancestors 'none'; default-src 'none'; img-src * data:; media-src 'self'; script-src 'self' 'unsafe-inline' www.youtube.com www.youtube-nocookie.com; style-src 'self' 'unsafe-inline'; object-src 'none' ; manifest-src 'self'"
       }
     }
 

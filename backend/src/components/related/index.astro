@@ -1,5 +1,5 @@
 ---
-import {Picture} from 'astro:assets';
+import Image from '~/components/image/index.astro';
 const {posts, title, columns} = Astro?.props;
 ---
 {posts.length > 0 &&
@@ -15,14 +15,13 @@ const {posts, title, columns} = Astro?.props;
                   {post?.data?.image &&
                           <a href={`/${post.id.substring(
                             5)}/`}>
-                              <Picture
+                              <Image
                                       class="image"
-                                      width={330}
-                                      formats={['webp']}
-                                      layout="constrained"
-                                      widths={[370]}
                                       src={post.data.image.url}
                                       alt={post.data.image.alt}
+                                      widths={[320, 640]}
+                                      fallback={640}
+                                      sizes="(min-width: 768px) 340px, calc(100vw - 2rem)"
                               />
                           </a>
                   }

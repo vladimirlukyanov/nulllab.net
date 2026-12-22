@@ -22,14 +22,9 @@ related_posts :
 - 2025/spirited-away
 ---
 
-import { Picture } from 'astro:assets';
+import Image from '~/components/image/index.astro';
 
 import image from './the-wind-rises.jpg'
 
-<Picture
-  width={1140}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image} alt="The Wind Rises" />
+<Image src={image} alt="The Wind Rises"/>
 

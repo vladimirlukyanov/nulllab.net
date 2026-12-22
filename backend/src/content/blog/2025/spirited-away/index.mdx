@@ -27,7 +27,7 @@ related_posts :
 - 2025/the-wind-rises
 ---
 
-import { Picture } from 'astro:assets';
+import Image from '~/components/image/index.astro';
 
 import image from './spirited-away.jpg'
 import image2 from './spirited-away-introduction.jpg'
@@ -40,12 +40,7 @@ import image8 from './spirited-away-animation.gif'
 import image9 from './spirited-away-themes.gif'
 import image10 from './spirited-away-final.jpg'
 
-<Picture
-  width={1580}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280, 1580]}
-  src={image} alt="Spirited Away" />
+<Image src={image} alt="Spirited Away"/>
 
 ## Introduction
 
@@ -55,12 +50,7 @@ Others stay with you long after the credits roll.
 
 **Spirited Away**, directed by **Hayao Miyazaki** and produced by **Studio Ghibli**, is firmly in the second category. Released in 2001, the film quickly became one of the most celebrated animated movies ever made  –  even winning the **Academy Award for Best Animated Feature**.
 
-<Picture
-  width={1280}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image2} alt="Spirited Away – Introduction" />
+<Image src={image2} alt="Spirited Away – Introduction"/>
 
 At first glance, the premise seems simple. A young girl named **Chihiro** stumbles into a mysterious world of spirits, magic, and strange creatures while moving to a new town with her parents.
 
@@ -76,12 +66,7 @@ While driving to their new home, Chihiro’s parents take a wrong turn and disco
 
 Things go wrong very quickly.
 
-<Picture
-  width={1280}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image3} alt="Spirited Away – Story and plot" />
+<Image src={image3} alt="Spirited Away – Story and plot"/>
 
 Chihiro’s parents are magically transformed into pigs, and Chihiro suddenly finds herself alone in a strange realm where gods, monsters, and spirits roam freely.
 
@@ -97,12 +82,7 @@ One of the greatest strengths of **Spirited Away** is its unforgettable cast.
 
 ### Chihiro
 
-<Picture
-  width={390}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image4} alt="Spirited Away – Chihiro" />
+<Image src={image4} alt="Spirited Away – Chihiro"/>
 
 Chihiro begins the film as a scared, uncertain child who feels overwhelmed by everything around her.
 
@@ -112,12 +92,7 @@ By the end of the film, she has become a much stronger person  –  not through 
 
 ### Haku
 
-<Picture
-  width={390}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image5} alt="Spirited Away – Haku" />
+<Image src={image5} alt="Spirited Away – Haku"/>
 
 Haku is a mysterious boy who helps Chihiro survive in the spirit world. Calm, intelligent, and sometimes distant, he has his own complicated relationship with the magical realm.
 
@@ -125,12 +100,7 @@ As the story unfolds, Chihiro gradually discovers more about his true identity.
 
 ### No-Face
 
-<Picture
-  width={390}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image6} alt="Spirited Away – No-Face" />
+<Image src={image6} alt="Spirited Away – No-Face"/>
 
 Perhaps the most iconic character in the film is **No-Face**, a silent spirit who initially appears gentle but becomes increasingly chaotic when influenced by greed and excess.
 
@@ -138,12 +108,7 @@ No-Face is both funny and unsettling, and his story adds an interesting layer to
 
 ### Yubaba
 
-<Picture
-  width={390}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image7} alt="Spirited Away – Yubaba" />
+<Image src={image7} alt="Spirited Away – Yubaba"/>
 
 Yubaba, the witch who runs the bathhouse, is a larger-than-life character. She’s greedy, intimidating, and dramatic  –  but also strangely entertaining.
 
@@ -153,12 +118,7 @@ Despite her role as the main authority figure in the spirit world, she never fee
 
 Visually, **Spirited Away** is nothing short of spectacular.
 
-<Picture
-  width={640}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image8} alt="Spirited Away – Animation and art style" />
+<Image src={image8} alt="Spirited Away – Animation and art style"/>
 
 This is **Studio Ghibli** at its absolute best. Every frame is filled with incredible detail, from the glowing lanterns of the bathhouse to the lush natural landscapes surrounding the spirit world.
 
@@ -191,12 +151,7 @@ Sound design also plays a big role in creating the atmosphere  –  from the bub
 
 While **Spirited Away** is a magical adventure, it also explores deeper themes.
 
-<Picture
-  width={640}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image9} alt="Spirited Away – Themes and messages" />
+<Image src={image9} alt="Spirited Away – Themes and messages"/>
 
 ### Growing Up
 
@@ -230,12 +185,7 @@ Few films manage to balance whimsy, tension, humor, and emotional depth so well.
 
 **Spirited Away** is widely considered a masterpiece  –  and for good reason.
 
-<Picture
-  width={1280}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image10} alt="Spirited Away – Final verdict" />
+<Image src={image10} alt="Spirited Away – Final verdict"/>
 
 With unforgettable characters, breathtaking animation, and a story filled with imagination and heart, it remains one of the greatest animated films ever created.
 

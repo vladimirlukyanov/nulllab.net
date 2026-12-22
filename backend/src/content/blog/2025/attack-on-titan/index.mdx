@@ -25,7 +25,8 @@ related_posts :
 - 2025/straight-jacket
 ---
 
-import {Picture} from 'astro:assets';
+import Image from '~/components/image/index.astro';
+import Animation from '~/components/animation/index.astro';
 
 import image from './attack-on-titan.jpg'
 import image2 from './attack-on-titan-introduction.jpg'
@@ -37,14 +38,10 @@ import image7 from './attack-on-titan-animation-and-style.jpg'
 import image8 from './attack-on-titan-themes-and-messages.jpg'
 import image9 from './attack-on-titan-personal-opinion.jpg'
 import image10 from './attack-on-titan-final-verdict.gif'
+import video3 from './attack-on-titan-story-and-plot.mp4'
+import video10 from './attack-on-titan-final-verdict.mp4'
 
-<Picture
-  width={1580}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280, 1580]}
-  src={image} alt="Attack on Titan"
-/>
+<Image src={image} alt="Attack on Titan"/>
 
 ## Introduction
 
@@ -52,13 +49,7 @@ Few anime have captured global attention quite like **Attack on Titan**, created
 
 This dark fantasy action series, first aired in 2013, throws viewers into a brutal world where humanity is on the brink of extinction, hiding behind massive walls to protect themselves from gigantic humanoid creatures known as Titans.
 
-<Picture
-  width={1580}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280, 1580]}
-  src={image2} alt="Attack on Titan – Introduction"
-/>
+<Image src={image2} alt="Attack on Titan – Introduction"/>
 
 The story follows **Eren Yeager**, a fiery young man with an unbreakable will to fight back against the Titans, alongside his friends **Mikasa Ackerman** and **Armin Arlert**. The series is packed with tension, jaw-dropping action sequences, and a sense of danger that never lets up.
 
@@ -68,13 +59,7 @@ If you thought giant monsters were just for Godzilla movies… think again.
 
 **Attack on Titan**’s story is intense, fast-paced, and packed with twists.
 
-<Picture
-  width={638}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image3} alt="Attack on Titan – Story and plot"
-/>
+<Animation src={video3} poster={image3} alt="Attack on Titan – Story and plot"/>
 
 The first season focuses on humanity’s desperate struggle against the Titans, introducing the walls, the military branches (Survey Corps, Garrison, and Military Police), and the mysteries surrounding the Titans themselves.
 
@@ -92,37 +77,19 @@ While some arcs can feel a bit heavy with exposition, the twists and character r
 
 ### Eren Yeager
 
-<Picture
-  width={390}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370]}
-  src={image4} alt="Attack on Titan – Characters | Eren Yeager"
-/>
+<Image src={image4} alt="Attack on Titan – Characters | Eren Yeager"/>
 
 Eren is fiery, stubborn, and relentless. His determination to eradicate the Titans drives much of the story, though his impulsiveness sometimes lands him and others in trouble. His evolving personality, from hotheaded teen to complex antihero, keeps the character interesting throughout the series.
 
 ### Mikasa Ackerman
 
-<Picture
-  width={390}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370]}
-  src={image5} alt="Attack on Titan – Characters | Eren Yeager"
-/>
+<Image src={image5} alt="Attack on Titan – Characters | Eren Yeager"/>
 
 Mikasa is the perfect balance to Eren’s intensity  –  calm, lethal, and fiercely loyal. Her combat prowess is unmatched, and her protective instinct toward Eren adds emotional depth to her character.
 
 ### Armin Arlert
 
-<Picture
-  width={390}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370]}
-  src={image6} alt="Attack on Titan – Characters | Armin Arlert"
-/>
+<Image src={image6} alt="Attack on Titan – Characters | Armin Arlert"/>
 
 
 Armin is brains over brawn. While physically weaker than his peers, his strategic thinking and moral compass make him indispensable. Armin is a reminder that intelligence and compassion can be as powerful as raw strength.
@@ -135,13 +102,7 @@ The series is packed with memorable secondary characters, from the charismatic L
 
 The animation, particularly in the earlier seasons by **WIT Studio**, is spectacular. Titans are terrifyingly massive, human characters are agile and expressive, and the 3D maneuvering gear sequences are some of the most dynamic in anime history.
 
-<Picture
-  width={1280}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image7} alt="Attack on Titan – Animation and art style"
-/>
+<Image src={image7} alt="Attack on Titan – Animation and art style"/>
 
 The darker tones of the color palette reinforce the series’ grim atmosphere, while CG Titans are blended well with hand-drawn environments. The sheer scale of battles, collapsing walls, and city-wide destruction is breathtaking.
 
@@ -165,13 +126,7 @@ Even the sound effects  –  the swish of 3D gear blades, Titans devouring human
 
 **Attack on Titan** explores several complex themes:
 
-<Picture
-  width={1280}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image8} alt="Attack on Titan – Themes and messages"
-/>
+<Image src={image8} alt="Attack on Titan – Themes and messages"/>
 
 - **Survival vs. Humanity**  –  The struggle against Titans forces characters to confront morality and sacrifice.
 - **Freedom and Oppression**  –  The walls symbolize both safety and confinement, questioning what it means to be truly free.
@@ -184,13 +139,7 @@ These themes add depth, making it more than just an action-packed monster show.
 
 **Attack on Titan** is one of the most gripping anime series I’ve ever watched.
 
-<Picture
-  width={1280}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image9} alt="Attack on Titan – Personal opinion"
-/>
+<Image src={image9} alt="Attack on Titan – Personal opinion"/>
 
 Its combination of intense action, dark political intrigue, and morally complex characters makes it impossible to look away.
 
@@ -202,13 +151,7 @@ It’s an anime that makes you cheer, cry, and occasionally scream at your scree
 
 **Attack on Titan** is a thrilling, dark, and unforgettable experience.
 
-<Picture
-  width={540}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image10} alt="Attack on Titan – Final verdict"
-/>
+<Animation src={video10} poster={image10} alt="Attack on Titan – Final verdict"/>
 
 With heart-pounding action, complex characters, and thought-provoking themes, it has earned its place as one of the most influential anime of the past decade.
 

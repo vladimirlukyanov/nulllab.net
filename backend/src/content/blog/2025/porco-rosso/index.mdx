@@ -27,7 +27,7 @@ related_posts :
 - 2025/the-wind-rises
 ---
 
-import { Picture } from 'astro:assets';
+import Image from '~/components/image/index.astro';
 
 import image from './porco-rosso.jpg'
 import image2 from './porco-rosso-story.jpg'
@@ -38,12 +38,7 @@ import image6 from './porco-rosso-style.jpg'
 import image7 from './porco-rosso-themes.jpg'
 import image8 from './porco-rosso-final.gif'
 
-<Picture
-  width={1580}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280, 1580]}
-  src={image} alt="Porco Rosso" />
+<Image src={image} alt="Porco Rosso"/>
 
 ## Overview
 
@@ -61,12 +56,7 @@ It sounds absurd on paper, but by the end of the film, it feels completely natur
 
 ## The story and plot
 
-<Picture
-  width={1280}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image2} alt="Porco Rosso – The story and plot" />
+<Image src={image2} alt="Porco Rosso – The story and plot"/>
 
 The plot of **Porco Rosso** is relatively simple, but that simplicity works in the film’s favor.
 
@@ -88,12 +78,7 @@ One of the biggest strengths of **Porco Rosso** is its cast of memorable charact
 
 ### Porco Rosso
 
-<Picture
-  formats={['webp']}
-  layout="constrained"
-  widths={[370]}
-  width={150}
-  src={image3} alt="Porco Rosso" />
+<Image src={image3} alt="Porco Rosso"/>
 
 Porco is easily one of the most unique protagonists in animation. Beneath the pig face is a man who has seen too much of the world. He’s cynical, sarcastic, and prefers solitude over society.
 
@@ -107,12 +92,7 @@ Despite his gruff personality, Porco is deeply compassionate, especially toward 
 
 ### Fio Piccolo
 
-<Picture
-  formats={['webp']}
-  layout="constrained"
-  widths={[370]}
-  width={150}
-  src={image4} alt="Fio Piccolo" />
+<Image src={image4} alt="Fio Piccolo"/>
 
 Fio brings a burst of energy into the story. She’s optimistic, clever, and incredibly talented as an engineer. Her interactions with Porco are some of the most heartwarming moments in the film.
 
@@ -120,12 +100,7 @@ She represents hope and the next generation  –  something Porco initially trie
 
 ### Donald Curtis
 
-<Picture
-  formats={['webp']}
-  layout="constrained"
-  widths={[370]}
-  width={150}
-  src={image5} alt="Donald Curtis" />
+<Image src={image5} alt="Donald Curtis"/>
 
 Curtis serves as Porco’s rival and comic foil. Loud, ambitious, and a bit arrogant, he dreams of fame and success in Hollywood.
 
@@ -135,12 +110,7 @@ While he may seem like a stereotypical rival at first, Curtis eventually becomes
 
 Visually, **Porco Rosso** is absolutely beautiful.
 
-<Picture
-  width={1580}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280, 1580]}
-  src={image6} alt="Porco Rosso – animation and art style" />
+<Image src={image6} alt="Porco Rosso – animation and art style"/>
 
 This is classic Studio Ghibli craftsmanship: hand-drawn animation filled with warm colors, expressive characters, and stunning environments.
 
@@ -170,12 +140,7 @@ Sound design also deserves credit, especially during the flight sequences. Engin
 
 While **Porco Rosso** is fun and adventurous on the surface, it carries deeper themes underneath.
 
-<Picture
-  width={1280}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280, 1580]}
-  src={image7} alt="Porco Rosso – themes and messages" />
+<Image src={image7} alt="Porco Rosso – themes and messages"/>
 
 ### War and disillusionment
 
@@ -195,12 +160,7 @@ This nostalgic atmosphere gives the movie a unique emotional tone.
 
 **Porco Rosso** is a beautifully crafted animated film that combines humor, nostalgia, and emotional depth.
 
-<Picture
-  width={640}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image8} alt="Porco Rosso – final verdict" />
+<Image src={image8} alt="Porco Rosso – final verdict"/>
 
 With unforgettable characters, breathtaking aerial animation, and a thoughtful story about freedom and identity, it remains one of the most unique films in the Studio Ghibli catalog.
 

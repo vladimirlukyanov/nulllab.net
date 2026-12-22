@@ -27,7 +27,7 @@ related_posts :
 - 2025/the-wind-rises
 ---
 
-import { Picture } from 'astro:assets';
+import Image from '~/components/image/index.astro';
 
 import image from './princess-mononoke.jpg'
 import image2 from './princess-mononoke-introduction.jpg'
@@ -40,12 +40,7 @@ import image8 from './princess-mononoke-animation.gif'
 import image9 from './princess-mononoke-nature.gif'
 import image10 from './princess-mononoke-final.jpg'
 
-<Picture
-  formats={['webp']}
-  width={1580}
-  layout="constrained"
-  widths={[370, 640, 960, 1280, 1580]}
-  src={image} alt="Princess Mononoke" />
+<Image src={image} alt="Princess Mononoke"/>
 
 ## Introduction
 
@@ -53,12 +48,7 @@ Some animated films are charming fairy tales.
 
 Others are epic, emotional, and surprisingly intense.
 
-<Picture
-  formats={['webp']}
-  width={1280}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image2} alt="Princess Mononoke – introduction" />
+<Image src={image2} alt="Princess Mononoke – introduction"/>
 
 **Princess Mononoke**, directed by **Hayao Miyazaki** and produced by **Studio Ghibli**, belongs firmly in the second category. Released in 1997, this film is one of the most ambitious animated stories ever created  –  blending fantasy adventure, historical drama, environmental themes, and complex characters into a powerful cinematic experience.
 
@@ -72,12 +62,7 @@ What follows is not a simple battle of good versus evil  –  but something far 
 
 The story begins with a terrifying encounter.
 
-<Picture
-  formats={['webp']}
-  width={1280}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image3} alt="Princess Mononoke – story and plot" />
+<Image src={image3} alt="Princess Mononoke – story and plot"/>
 
 Ashitaka, a young prince from a remote village, defeats a monstrous demon that attacks his home. However, during the battle he becomes cursed by the creature, leaving a dark mark on his arm that slowly spreads through his body.
 
@@ -101,12 +86,7 @@ One of the most impressive aspects of **Princess Mononoke** is its complex cast 
 
 ### Ashitaka
 
-<Picture
-  formats={['webp']}
-  width={390}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image4} alt="Princess Mononoke – Ashitaka" />
+<Image src={image4} alt="Princess Mononoke – Ashitaka"/>
 
 Ashitaka serves as the emotional center of the story.
 
@@ -116,12 +96,7 @@ Unlike many heroes, Ashitaka fights not for victory  –  but for peace.
 
 ### San (Princess Mononoke)
 
-<Picture
-  formats={['webp']}
-  width={390}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image5} alt="Princess Mononoke – San (Princess Mononoke)" />
+<Image src={image5} alt="Princess Mononoke – San (Princess Mononoke)"/>
 
 San is fierce, determined, and deeply connected to the forest.
 
@@ -133,12 +108,7 @@ Her relationship with Ashitaka adds emotional depth to the story.
 
 ### Lady Eboshi
 
-<Picture
-  formats={['webp']}
-  width={390}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image6} alt="Princess Mononoke – Lady Eboshi" />
+<Image src={image6} alt="Princess Mononoke – Lady Eboshi"/>
 
 Lady Eboshi is one of the most fascinating antagonists in animation.
 
@@ -150,12 +120,7 @@ Eboshi isn’t evil. She simply represents humanity’s relentless drive to prog
 
 ### The Forest Spirits
 
-<Picture
-  formats={['webp']}
-  width={390}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image7} alt="Princess Mononoke – The Forest Spirits" />
+<Image src={image7} alt="Princess Mononoke – The Forest Spirits"/>
 
 The animal gods bring mythic scale to the story:
 
@@ -169,12 +134,7 @@ These creatures give the film an epic, almost mythological atmosphere.
 
 Visually, **Princess Mononoke** is breathtaking.
 
-<Picture
-  formats={['webp']}
-  width={490}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image8} alt="Princess Mononoke – Animation and art style" />
+<Image src={image8} alt="Princess Mononoke – Animation and art style"/>
 
 This film represents **Studio Ghibli** at one of its artistic peaks. The animation is rich with detail, especially in the natural environments.
 
@@ -204,12 +164,7 @@ Every sound feels carefully placed to enhance the world of the film.
 
 At its heart, **Princess Mononoke** explores the complicated relationship between humanity and nature.
 
-<Picture
-  formats={['webp']}
-  width={490}
-  layout="constrained"
-  widths={[370, 640]}
-  src={image9} alt="Princess Mononoke – Themes and messages" />
+<Image src={image9} alt="Princess Mononoke – Themes and messages"/>
 
 ### Nature vs. industry
 
@@ -247,12 +202,7 @@ The combination of breathtaking animation, thoughtful storytelling, and unforget
 
 **Princess Mononoke** is a masterpiece of animated storytelling.
 
-<Picture
-  formats={['webp']}
-  width={1580}
-  layout="constrained"
-  widths={[370, 640, 960, 1280, 1580]}
-  src={image10} alt="Princess Mononoke – Final verdict" />
+<Image src={image10} alt="Princess Mononoke – Final verdict"/>
 
 With its epic scale, morally complex characters, stunning visuals, and powerful themes, it remains one of the defining works of **Hayao Miyazaki** and **Studio Ghibli**.
 

@@ -27,7 +27,7 @@ related_posts :
 - 2025/the-wind-rises
 ---
 
-import { Picture } from 'astro:assets';
+import Image from '~/components/image/index.astro';
 
 import image from './howls-moving-castle.jpg'
 import image2 from './howls-moving-castle-story.jpg'
@@ -38,12 +38,7 @@ import image6 from './howls-moving-castle-animation.jpg'
 import image7 from './howls-moving-castle-themes.jpg'
 import image8 from './howls-moving-castle-final.gif'
 
-<Picture
-  width={1580}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280, 1580]}
-  src={image} alt="Howl's Moving Castle" />
+<Image src={image} alt="Howl's Moving Castle"/>
 
 ## Introduction
 
@@ -59,12 +54,7 @@ And yes  –  the castle literally walks.
 
 ## Story and plot
 
-<Picture
-  width={1280}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image2} alt="Howl's Moving Castle – Story and plot" />
+<Image src={image2} alt="Howl's Moving Castle – Story and plot"/>
 
 The story of **Howl's Moving Castle** feels like stepping into a dream.
 
@@ -86,12 +76,7 @@ One of the greatest strengths of **Howl's Moving Castle** is its cast of unforge
 
 ### Sophie
 
-<Picture
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640]}
-  width={390}
-  src={image3} alt="Howl's Moving Castle – Sophie" />
+<Image src={image3} alt="Howl's Moving Castle – Sophie"/>
 
 Sophie begins the story as a shy and somewhat insecure young woman who doesn’t believe she’s particularly special.
 
@@ -101,12 +86,7 @@ Her transformation isn’t just physical  –  it’s emotional. By the end of t
 
 ### Howl
 
-<Picture
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640]}
-  width={390}
-  src={image4} alt="Howl's Moving Castle – Howl" />
+<Image src={image4} alt="Howl's Moving Castle – Howl"/>
 
 Howl is one of Miyazaki’s most fascinating characters.
 
@@ -118,12 +98,7 @@ Howl is powerful, mysterious, and occasionally ridiculous  –  which makes him 
 
 ### Calcifer
 
-<Picture
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640]}
-  width={390}
-  src={image5} alt="Howl's Moving Castle – Calcifer" />
+<Image src={image5} alt="Howl's Moving Castle – Calcifer"/>
 
 Calcifer, the fire demon that powers the castle, steals nearly every scene he appears in.
 
@@ -143,12 +118,7 @@ Each character adds personality and charm to the story’s strange magical world
 
 Visually, **Howl's Moving Castle** is absolutely breathtaking.
 
-<Picture
-  width={1280}
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  src={image6} alt="Howl's Moving Castle – Animation and art style" />
+<Image src={image6} alt="Howl's Moving Castle – Animation and art style"/>
 
 The film represents **Studio Ghibli** at the height of its artistic power. Every frame feels lovingly crafted, with soft colors, intricate backgrounds, and fluid character animation.
 
@@ -182,12 +152,7 @@ Sound effects  –  from roaring magical explosions to the creaking footsteps of
 
 Like many Miyazaki films, **Howl's Moving Castle** explores deeper themes beneath its fantasy story.
 
-<Picture
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640, 960, 1280]}
-  width={1280}
-  src={image7} alt="Howl's Moving Castle – themes and messages" />
+<Image src={image7} alt="Howl's Moving Castle – themes and messages"/>
 
 ### The Cost of War
 
@@ -219,12 +184,7 @@ And honestly, any movie where a wizard throws a dramatic meltdown because his ha
 
 ## Final verdict
 
-<Picture
-  formats={['webp']}
-  layout="constrained"
-  widths={[370, 640]}
-  width={500}
-  src={image8} alt="Howl's Moving Castle – final verdict" />
+<Image src={image8} alt="Howl's Moving Castle – final verdict"/>
 
 **Howl's Moving Castle** is a whimsical, visually stunning fantasy that blends romance, magic, humor, and thoughtful themes into a uniquely charming experience.
 
