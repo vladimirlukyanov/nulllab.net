@@ -6,12 +6,17 @@ interface Props {
     href: string;
     label: string;
   };
+  /** URL of a decorative image, shown on the right side behind the text */
+  background?: string;
+  /** The image is wide enough to run behind the text: fade it where the text ends */
+  background_wide?: boolean;
 }
 
-const {title, description, back} = Astro.props;
+const {title, description, back, background, background_wide = false} = Astro.props;
 ---
 
 <header class="headline">
+  {background && <img class:list={["background", {wide: background_wide}]} src={background} alt="" aria-hidden="true" decoding="async"/>}
     <div class="container xxl">
       {back && (
               <a href={back.href} class="back" data-back aria-label={back.label}>
@@ -68,6 +73,8 @@ const {title, description, back} = Astro.props;
   @use "~/styles/scss/functions.scss" as functions;
 
   $headline: (
+    position: relative,
+    overflow: hidden,
     display: flex,
     width: 100%,
     justify-content: start,
@@ -80,6 +87,38 @@ const {title, description, back} = Astro.props;
     border-bottom: 1px solid oklch(0.25 0.04 161.59),
     margin: 0 0 2rem 0,
     _subclasses: (
+      // Right side of the section, faded out towards the text
+      '.background' : (
+        position: absolute,
+        inset: 0 0 0 auto,
+        // Always the full height of the image: the width follows its aspect ratio
+        width: auto,
+        max-width: none,
+        height: 100%,
+        opacity: 0.2,
+        pointer-events: none,
+        user-select: none,
+        mask-image: string.unquote('linear-gradient(to right, transparent, rgb(0 0 0 / 0.3) 36%, #000 48%)'),
+        _responsive: (
+          xl: (
+            opacity: 0.8,
+          ),
+        ),
+      ),
+      '.background.wide' : (
+        mask-image: none,
+        _responsive: (
+          xl: (
+            // From the right edge of the screen to the end of the description (46rem wide).
+            // scssleon adds the prefix to the name, but not inside the string below
+            --text-end: calc(100vw - max(0px, (100vw - 1536px) / 2) - 46rem),
+            mask-image: string.unquote('linear-gradient(to left, #000 calc(var(--xii-text-end) - 3rem), rgb(0 0 0 / 0.2) calc(var(--xii-text-end) + 3rem), rgb(0 0 0 / 0.1))'),
+          ),
+        ),
+      ),
+      '.container' : (
+        position: relative,
+      ),
       '.back' : (
         display: inline-flex,
         align-items: center,

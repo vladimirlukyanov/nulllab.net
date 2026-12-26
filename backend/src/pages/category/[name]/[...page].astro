@@ -31,6 +31,17 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 const { page, category } = Astro.props;
 
+// Optional headline art: src/content/categories/<name>/headline.svg,
+// or headline-wide.svg when it runs behind the text
+const headline_images = import.meta.glob<string>('/src/content/categories/*/headline{,-wide}.svg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const headline_path = `/src/content/categories/${category.id}/headline`;
+const background_wide = headline_images[`${headline_path}-wide.svg`];
+const background = background_wide ?? headline_images[`${headline_path}.svg`];
+
 // Unique <title> per page; each page is its own canonical (Head default)
 const title = page.currentPage > 1
   ? `${category.data.title} – Page ${page.currentPage}`
@@ -47,6 +58,8 @@ const next_url = with_slash(page.url.next);
     <Headline slot="headline"
               title={category.data.title}
               description={category.data.description}
+              background={background}
+              background_wide={Boolean(background_wide)}
               back={{ href: '/category/', label: 'Back to all categories' }}/>
 
     <div class="categories">
