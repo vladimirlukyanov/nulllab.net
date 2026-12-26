@@ -97,9 +97,9 @@ const next_url = with_slash(page.url.next);
                                       </div>
                               }
                                 <div class="right">
-                                    <h3 class="title">
+                                    <h2 class="title">
                                         <a href={href}>{post.data.title}</a>
-                                    </h3>
+                                    </h2>
                                     <div>
                                         <span class="description">{words_limit(post.data.description, 60, {
                                           appendEllipsis: true,
@@ -151,7 +151,7 @@ const next_url = with_slash(page.url.next);
   @use "~/styles/scss/mixins.scss" as mixins;
   @use "~/styles/scss/functions.scss" as functions;
 
-  // Same look as an h3 inside a single post (.content h3): reuse the theme token
+  // h2 for the outline (h1 is the category), but the same look as an h3 inside a single post (.content h3): reuse the theme token
   $post-title: map.merge(
     functions.get-theme(app.$theme, 'content.h3'),
     (

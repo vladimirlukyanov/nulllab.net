@@ -77,6 +77,8 @@ const {title, description, back, background, background_wide = false, pattern} =
 
   $headline: (
     position: relative,
+    // Layers inside: pattern (0), background image (1), text (2)
+    isolation: isolate,
     overflow: hidden,
     display: flex,
     width: 100%,
@@ -93,6 +95,7 @@ const {title, description, back, background, background_wide = false, pattern} =
       // Right side of the section, faded out towards the text
       '.background' : (
         position: absolute,
+        z-index: 1,
         inset: 0 0 0 auto,
         // Always the full height of the image: the width follows its aspect ratio
         width: auto,
@@ -110,9 +113,17 @@ const {title, description, back, background, background_wide = false, pattern} =
       ),
       '.background.wide' : (
         mask-image: none,
+        _responsive: (
+          xl: (
+            // Dimmed with a filter, not opacity: the pattern below must not show through the art
+            opacity: 1,
+            filter: brightness(0.85),
+          ),
+        ),
       ),
       '.pattern' : (
         position: absolute,
+        z-index: 0,
         inset: 0,
         width: 100%,
         max-width: none,
@@ -124,6 +135,7 @@ const {title, description, back, background, background_wide = false, pattern} =
       ),
       '.container' : (
         position: relative,
+        z-index: 2,
       ),
       '.back' : (
         display: inline-flex,
