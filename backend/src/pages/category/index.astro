@@ -3,6 +3,7 @@ import {getCollection} from 'astro:content'
 import CategoryLayout from '~/layouts/category.astro'
 import Headline from '~/components/headline/index.astro'
 import {SITE_TITLE} from '~/consts'
+import topo_ridge from '~/_images/topo-ridge.svg?url'
 
 const posts = await getCollection('blog')
 
@@ -19,7 +20,7 @@ const title = 'Categories'
 const description = 'Browse NullLab by topic: anime reviews, front-end development notes and research experiments.'
 ---
 <CategoryLayout title={title} head_title={`All categories | ${SITE_TITLE}`} description={description}>
-    <Headline slot="headline" title={title} description={description}/>
+    <Headline slot="headline" title={title} description={description} pattern={topo_ridge}/>
 
     <div class="category-list" slot="default">
         <div class="container xxl">
@@ -91,7 +92,7 @@ const description = 'Browse NullLab by topic: anime reviews, front-end developme
             _subclasses: (
               // The whole card is clickable through the title link
               'a::after' : (
-                content: '""',
+                content: '',
                 position: absolute,
                 inset: 0,
                 border-radius: inherit,

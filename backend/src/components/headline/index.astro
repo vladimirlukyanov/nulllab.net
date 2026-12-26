@@ -10,12 +10,15 @@ interface Props {
   background?: string;
   /** The image is wide enough to run behind the text: fade it where the text ends */
   background_wide?: boolean;
+  /** URL of a decorative pattern that fills the whole section */
+  pattern?: string;
 }
 
-const {title, description, back, background, background_wide = false} = Astro.props;
+const {title, description, back, background, background_wide = false, pattern} = Astro.props;
 ---
 
 <header class="headline">
+  {pattern && <img class="pattern" src={pattern} alt="" aria-hidden="true" decoding="async"/>}
   {background && <img class:list={["background", {wide: background_wide}]} src={background} alt="" aria-hidden="true" decoding="async"/>}
     <div class="container xxl">
       {back && (
@@ -115,6 +118,17 @@ const {title, description, back, background, background_wide = false} = Astro.pr
             mask-image: string.unquote('linear-gradient(to left, #000 calc(var(--xii-text-end) - 3rem), rgb(0 0 0 / 0.2) calc(var(--xii-text-end) + 3rem), rgb(0 0 0 / 0.1))'),
           ),
         ),
+      ),
+      '.pattern' : (
+        position: absolute,
+        inset: 0,
+        width: 100%,
+        max-width: none,
+        height: 100%,
+        object-fit: cover,
+        opacity: 0.3,
+        pointer-events: none,
+        user-select: none,
       ),
       '.container' : (
         position: relative,
