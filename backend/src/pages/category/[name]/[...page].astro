@@ -5,6 +5,7 @@ import type { GetStaticPaths } from 'astro';
 import CategoryLayout from '~/layouts/category.astro';
 import Headline from '~/components/headline/index.astro';
 import { words_limit } from '~/utils/text';
+import topo_ridge from '~/_images/topo-ridge.svg?url'
 
 // One template for every category page: /category/<name>/ is page 1,
 // /category/<name>/2/, /3/… are the next ones (rest param = optional).
@@ -60,6 +61,7 @@ const next_url = with_slash(page.url.next);
               description={category.data.description}
               background={background}
               background_wide={Boolean(background_wide)}
+              pattern={topo_ridge}
               back={{ href: '/category/', label: 'Back to all categories' }}/>
 
     <div class="categories">

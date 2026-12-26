@@ -8,7 +8,7 @@ interface Props {
   };
   /** URL of a decorative image, shown on the right side behind the text */
   background?: string;
-  /** The image is wide enough to run behind the text: fade it where the text ends */
+  /** The image is wide enough to run behind the text: shown without the fade */
   background_wide?: boolean;
   /** URL of a decorative pattern that fills the whole section */
   pattern?: string;
@@ -110,14 +110,6 @@ const {title, description, back, background, background_wide = false, pattern} =
       ),
       '.background.wide' : (
         mask-image: none,
-        _responsive: (
-          xl: (
-            // From the right edge of the screen to the end of the description (46rem wide).
-            // scssleon adds the prefix to the name, but not inside the string below
-            --text-end: calc(100vw - max(0px, (100vw - 1536px) / 2) - 46rem),
-            mask-image: string.unquote('linear-gradient(to left, #000 calc(var(--xii-text-end) - 3rem), rgb(0 0 0 / 0.2) calc(var(--xii-text-end) + 3rem), rgb(0 0 0 / 0.1))'),
-          ),
-        ),
       ),
       '.pattern' : (
         position: absolute,
