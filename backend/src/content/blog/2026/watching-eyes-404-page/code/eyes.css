@@ -1,0 +1,29 @@
+.eyes {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 28px;
+  background: #000;
+}
+
+.eyes .whites {
+  fill: #fff;
+}
+
+/* Black on black: a pupil at the edge looks like a bite out of the white */
+.eyes .pupils {
+  fill: #000;
+}
+
+/* Red would show outside the eye, so the watched pair is clipped.
+   It fades in, but goes black at once: the clip is gone at that moment. */
+.eyes .active {
+  clip-path: url(#eyes-clip);
+}
+
+.eyes .active .pupils {
+  fill: #ed1c2e;
+  transition: fill .15s ease;
+}

@@ -1,0 +1,20 @@
+---
+// Live demo built from the same files the article shows, so they can't drift apart
+import html from './code/index.html?raw';
+import css from './code/eyes.css?raw';
+import js from './code/eyes.js?raw';
+
+const svg = html.match(/<svg[\s\S]*<\/svg>/)?.[0];
+if (!svg) throw new Error('watching-eyes-404-page: no <svg> in code/index.html');
+---
+<div class="eyes-demo">
+    <Fragment set:html={svg}/>
+</div>
+<style is:inline set:html={css}/>
+<script is:inline set:html={js}/>
+
+<style>
+    .eyes-demo {
+        margin: 0 0 1.5rem;
+    }
+</style>

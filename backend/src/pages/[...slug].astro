@@ -190,6 +190,8 @@ const sidebar_posts = posts.filter((_post) => {
             ),
           ),
           '.post' : (
+            // Long code lines scroll in their block instead of widening the page
+            min-width: 0,
             /***/
             _subclasses: (
               '.category' : (

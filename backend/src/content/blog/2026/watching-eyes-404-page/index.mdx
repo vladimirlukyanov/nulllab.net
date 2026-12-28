@@ -1,0 +1,98 @@
+---
+title: "A 404 page that watches you back"
+authors:
+- vladimir-lukyanov
+short_description: "68 pairs of eyes, one mouse, no libraries"
+description: "How to build a wall of SVG eyes that follow the mouse and turn red when you catch them, with plain HTML, CSS and JavaScript. Three small files, ready to copy."
+published_date: 2026-12-28
+categories:
+- research
+tags:
+- css
+- js
+type: "post"
+toc: true
+featured : false
+composition :
+  news :
+    column : 3
+    block : "big"
+image:
+  url : "./watching-eyes-404-page.png"
+  alt : "Rows of white eyes on black, one pair with red pupils"
+---
+
+import { Code } from 'astro:components';
+import { Snippet } from '~/components/snippet';
+
+import Demo from './demo.astro';
+import html from './code/index.html?raw';
+import css from './code/eyes.css?raw';
+import js from './code/eyes.js?raw';
+
+{/* Before publishing: credit the designer of the poster in "The idea" */}
+
+Move your mouse over the page. On a phone, tap an eye.
+
+<Demo/>
+
+## The idea
+
+I made this for the 404 page of [nulllogic.net](https://nulllogic.net). The design is not mine: I redrew it from a poster where a whole wall of eyes stares at a single red pair. A poster can't move, but a web page can, so here the eyes follow your mouse, and the pair you point at turns red and looks straight at you.
+
+There is no library and no image. It is one SVG, a few lines of CSS and a short script.
+
+## The code
+
+Save the three tabs as `index.html`, `eyes.css` and `eyes.js` in one folder and open `index.html`. The demo above runs on exactly this code.
+
+<Snippet>
+    <Fragment slot="html"><Code code={html} lang="html"/></Fragment>
+    <Fragment slot="css"><Code code={css} lang="css"/></Fragment>
+    <Fragment slot="js"><Code code={js} lang="js"/></Fragment>
+</Snippet>
+
+## How it works
+
+### One pair, drawn 68 times
+
+The HTML holds the shapes for a single pair: two whites and two pupils, drawn around the point between them. The script then places 17 rows of 4 pairs with `<use>`, which repeats a shape without copying its path. To change every eye on the wall, you edit one path.
+
+### The bite
+
+The pupils are black, and so is the background. When a pupil slides over the edge of an eye, you don't see a circle sticking out. You see a bite taken out of the white, and that is what gives the eyes their look.
+
+Red pupils would give the trick away, so only the red pair gets a `clip-path` that keeps the pupils inside.
+
+### Looking at the mouse
+
+For each pair, the script takes the direction from the eyes to the mouse and moves the pupils that way:
+
+```js
+const distance = Math.max(Math.hypot(dx, dy), full_reach);
+return { x: (dx / distance) * reach.x, y: (dy / distance) * reach.y };
+```
+
+`reach` is wider than it is tall because the eyes are too. `full_reach` softens the look up close: within 60 units the pupils move only part of the way, so they don't jump from side to side as the mouse passes.
+
+The mouse position is converted into the units of the SVG first. That way the same numbers work at any size.
+
+### Moving without a hurry
+
+The pupils don't jump to their new place. On every frame they cover part of the distance that is left:
+
+```js
+const step = 1 - Math.exp(-elapsed / easing);
+```
+
+Because `step` depends on the time since the last frame, the eyes move at the same speed on a 60 Hz and a 120 Hz screen. When all of them have arrived, the loop stops, so a still page costs nothing.
+
+### When there is no mouse
+
+- **Touch screens:** the eyes look at the spot you tap.
+- **Mouse outside the window:** everyone goes back to staring at the first red pair.
+- **Reduced motion:** if the visitor has asked their system for less movement, the pupils stay still and only the red pair changes.
+
+## Make it yours
+
+The numbers at the top of `eyes.js` are the ones to play with. Raise `easing` to make the eyes sleepier, or move `watched` to choose who gets stared at first. If you change `rows` or `columns`, change the `viewBox` in the HTML too: a row is 42 units tall and a column 111 wide.

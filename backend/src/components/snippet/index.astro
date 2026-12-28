@@ -2,35 +2,27 @@
 import {Preview} from "../preview";
 import {generate_iframe_link} from "~/utils/links.ts";
 
-let slots = [];
+// Tabs in this order; a tab shows up when its slot is filled
+const languages = [
+    {name: 'html', label: 'HTML'},
+    {name: 'scss', label: 'SCSS'},
+    {name: 'css', label: 'CSS'},
+    {name: 'js', label: 'JS'},
+].filter(({name}) => Astro.slots.has(name));
 
-Object.keys(Astro.slots).forEach((element) => {
-    if (element !== "default") return slots.push(Astro.slots.render(element));
-});
+const tabs = await Promise.all(languages.map(async ({name, label}) => ({
+    label,
+    code: await Astro.slots.render(name),
+})));
 
-const props = await Promise.all(slots);
-
-// HTML
-const html_code_formatted = typeof props[0] !== 'undefined' && props[0] !== null
-    ? props[0]
-    : '';
-
-// SCSS
-const scss_code_formatted =
-    typeof props[1] !== 'undefined' && props[1] !== null ? props[1] : '';
-
-// JS
-const js_code_formatted =
-    typeof props[2] !== 'undefined' && props[2] !== null ? props[2] : '';
-
-
-const {frame_url, preview} = Astro.props;
+// Address of the preview; without it the snippet is code only
+const {frame_url} = Astro.props;
 ---
 
 <div class="snippet">
     <div class="card preview-container">
         {
-            Astro.slots.has("html") && (
+            frame_url && (
                         <div class="preview">
                             <Preview url={generate_iframe_link(frame_url)} />
                         </div>
@@ -39,58 +31,21 @@ const {frame_url, preview} = Astro.props;
 
         <div class="navtabs">
             <ul class="nav">
-                {
-                    Astro.slots.has("html") && (
-                                <li class="item active">
-                                    <a class="link" href="#">
-                                        HTML
-                                    </a>
-                                </li>
-                    )
-                }
-                {
-                    Astro.slots.has("scss") && (
-                                <li class="item">
-                                    <a class="link" href="#">
-                                        SCSS
-                                    </a>
-                                </li>
-                    )
-                }
-                {
-                    Astro.slots.has("js") && (
-                                <li class="item">
-                                    <a class="link" href="#">
-                                        JS
-                                    </a>
-                                </li>
-                    )
-                }
+                {tabs.map(({label}, index) => (
+                    <li class:list={['item', {active: index === 0}]}>
+                        <a class="link" href="#">{label}</a>
+                    </li>
+                ))}
             </ul>
+            <button type="button" class="copy" aria-live="polite">Copy</button>
         </div>
 
         <div class="tab-content">
-            {
-                Astro.slots.has("html") && (
-                            <div class="tab active">
-                                <div client:load class="code" set:html={html_code_formatted}/>
-                            </div>
-                )
-            }
-            {
-                Astro.slots.has("scss") && (
-                            <div class="tab">
-                                <div client:load class="code" set:html={scss_code_formatted}/>
-                            </div>
-                )
-            }
-            {
-                Astro.slots.has("js") && (
-                            <div class="tab">
-                                <div class="code" set:html={js_code_formatted}/>
-                            </div>
-                )
-            }
+            {tabs.map(({code}, index) => (
+                <div class:list={['tab', {active: index === 0}]}>
+                    <div class="code" set:html={code}/>
+                </div>
+            ))}
         </div>
 
         <div class="resizer"><span class="drag"><span class="el"/></span></div>
@@ -98,135 +53,109 @@ const {frame_url, preview} = Astro.props;
 </div>
 
 <style lang="scss" is:global>
-  @use "sass:list";
   @use "sass:string";
-  @use "sass:meta";
-  @use "sass:map";
 
-  @use "../../styles/app.scss" as app;
-  @use "@nulllogic/scssleon/scss/mixins.scss" as mixins;
-  @use "@nulllogic/scssleon/scss/functions.scss" as functions;
+  @use "~/styles/app.scss" as app;
 
-  $nav: functions.get-theme(app.$theme, "components.nav");
-
-  $nav: map.deep-merge(
-          $nav,
-          (
-              subclasses: (
-                  ".item": (
-
-                      subclasses: (
-                          "&.active": (
-                              subclasses: (
-                                  ".link": (
-                                      text-decoration: none,
-                                      color: oklch(0.8276 0.1013 230.32),
-                                      background: oklch(0.1763 0.014 258.36),
-                                  ),
-                                  "&:hover": (),
-                              ),
-                          ),
-                          ".link": (
-                              text-decoration: none,
-                              padding: 8px,
-                              subclasses: (
-                                  "&:hover": (
-                                      background: oklch(0.1763 0.014 258.36),
-                                  ),
-                              ),
-                          ),
-                      ),
-                  ),
-              ),
-          )
-  );
-
-  $nav-tabs: (
-      subclasses: (
-          ".nav": $nav,
-      ),
-  );
-
-  $preview-container: (
-      margin: 0 0 15px 0,
-      subclasses: (
-          ".preview": (
-              position: relative,
-              transition: 0.75s background-color,
-            /*border: 1px solid red,*/
-              border-bottom: none,
-              border-radius: 5px 5px 0 0,
-              subclasses: (
-                  "h1, h2, h3, h4, h5, h6, p, dl, ol, ul, nav ul, blockquote, pre, table:not(:last-child)" : (
-                      margin: 0
-                  ),
-                  "p" : (
-                      padding: 0
-                  ),
-                  " > .btn" : (
-                      margin: 0 10px 0 0
-                  )
-              )
-          ),
-          ".tab-content": (
-              subclasses: (
-                  ".tab": (
-                      display: none,
-                      subclasses: (
-                          "&.active": (
-                              display: block,
-                          ),
-                          ".code": (
-                            /*border: 1px solid red,*/
-                              border-top: none,
-                              border-radius: 0 0 5px 5px,
-                              display: block,
-                              margin-bottom: 0,
-                              width: 100%,
-                              position: relative,
-                              overflow: auto,
-                              subclasses: (
-                                  "pre": (
-                                      padding: 1rem,
-                                      subclasses: (
-                                          "code": (
-                                              word-break: normal,
-                                              background: none,
-                                              padding: 0,
-                                              font-size: 0.875rem,
-                                          ),
-                                      ),
-                                  ),
-                              ),
-                          ),
-                      ),
-                  ),
-              ),
-          ),
-      ),
+  $line: string.unquote("1px solid oklch(0.33 0.0149 252.31 / 0.75)");
+  $blue: oklch(0.8276 0.1013 230.32);
+  $focus: (
+    outline: string.unquote("2px solid #{$blue}"),
+    outline-offset: -2px,
   );
 
   $snippet: (
-      subclasses: (
-          ".navtabs": (
-              padding: 0 0 0 8px,
-              background: oklch(0.2097 0.008 274.53),
-              border-top: 1px solid oklch(0.33 0.0149 252.31 / 0.75),
-              border-bottom: 1px solid oklch(0.33 0.0149 252.31 / 0.75),
-              subclasses: (
-                  ".nav": $nav,
-              ),
-          ),
-          ".preview-container": $preview-container,
+    margin: 0 0 1.5rem,
+    _subclasses: (
+      ".preview-container": (
+        display: block,
+        padding: 0,
+        overflow: hidden,
+        border: $line,
+        border-radius: 6px,
+        background: none,
       ),
+      ".navtabs": (
+        display: flex,
+        align-items: center,
+        justify-content: space-between,
+        padding: 0 8px,
+        background: oklch(0.2097 0.008 274.53),
+        border-bottom: $line,
+        _subclasses: (
+          ".nav": (
+            display: flex,
+            gap: 0,
+            margin: 0,
+            padding: 0,
+            list-style: none,
+          ),
+          ".item": (
+            margin: 0,
+            padding: 0,
+          ),
+          ".link": (
+            display: block,
+            padding: 10px 12px,
+            font-size: 0.875rem,
+            line-height: 1.25,
+            color: inherit,
+            text-decoration: none,
+            _subclasses: (
+              "&:hover": (
+                color: $blue,
+              ),
+              "&:focus-visible": $focus,
+            )
+          ),
+          ".item.active .link": (
+            color: $blue,
+            background: oklch(0.1763 0.014 258.36),
+          ),
+          ".copy": (
+            padding: 6px 12px,
+            border: 0,
+            background: none,
+            color: inherit,
+            font: inherit,
+            font-size: 0.875rem,
+            line-height: 1.25,
+            cursor: pointer,
+            _subclasses: (
+              "&:hover": (
+                color: $blue,
+              ),
+              "&:focus-visible": $focus,
+            )
+          ),
+        )
+      ),
+      ".tab": (
+        display: none,
+        _subclasses: (
+          "&.active": (
+            display: block,
+          ),
+        )
+      ),
+      ".code pre": (
+        max-height: 36rem,
+        margin: 0,
+        padding: 1rem,
+        border-radius: 0,
+        overflow: auto,
+        _subclasses: (
+          "code": (
+            padding: 0,
+            background: none,
+            font-size: 0.875rem,
+          ),
+        )
+      ),
+    )
   );
 
-  @include mixins.generate-component(
-          $snippet,
-          '.snippet',
-          app.$config,
-          app.$theme
-  );
+  @include app.generate-component($snippet, '.snippet', app.$config, app.$theme);
 </style>
 
 <style lang="scss">
@@ -391,6 +320,19 @@ const {frame_url, preview} = Astro.props;
                 }));
             });
         }
+
+        // Copies the open tab
+        const copy = snippet.querySelector('.navtabs .copy');
+        copy?.addEventListener('click', async () => {
+            const code = snippet.querySelector('.tab.active pre');
+            try {
+                await navigator.clipboard.writeText(code.textContent.trim() + '\n');
+                copy.textContent = 'Copied';
+            } catch {
+                copy.textContent = 'Copy failed';
+            }
+            setTimeout(() => { copy.textContent = 'Copy'; }, 2000);
+        });
 
         const preview = snippet.querySelector(".preview");
         if (preview) {

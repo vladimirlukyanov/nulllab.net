@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watching eyes</title>
+  <link rel="stylesheet" href="eyes.css">
+</head>
+<body>
+  <svg class="eyes" viewBox="0 0 457 726" role="img"
+       aria-label="A wall of eyes, all looking at one pair with red pupils">
+    <defs>
+      <!-- One pair of eyes, drawn around the point between them -->
+      <path id="eyes-whites" d="
+        M-45.5 0A25.6 25.6 0 0 1-6.5 0A25.6 25.6 0 0 1-45.5 0Z
+        M6.5 0A25.6 25.6 0 0 1 45.5 0A25.6 25.6 0 0 1 6.5 0Z"/>
+      <path id="eyes-pupils" d="
+        M-35.8 0a9.8 9.8 0 1 1 19.6 0a9.8 9.8 0 1 1-19.6 0Z
+        M16.2 0a9.8 9.8 0 1 1 19.6 0a9.8 9.8 0 1 1-19.6 0Z"/>
+      <clipPath id="eyes-clip"><use href="#eyes-whites"/></clipPath>
+    </defs>
+  </svg>
+  <script src="eyes.js"></script>
+</body>
+</html>
